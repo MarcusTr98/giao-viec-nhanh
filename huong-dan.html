@@ -10,200 +10,549 @@
       box-sizing: border-box;
     }
     body {
-      margin: auto;
-      max-width: 1140px;
-      padding: 0 5%;
-      font: 17px/1.6 system-ui;
-      color: #242329;
-      background: #fff;
+      margin: 0;
+      color: #222039;
+      font:
+        16px/1.6 "Segoe UI",
+        system-ui,
+        sans-serif;
+      background:
+        radial-gradient(ellipse 58% 620px at 87% 215px, #f3f1ff, transparent),
+        linear-gradient(#fff, #fff 750px);
     }
-    header,
     nav,
+    main,
     footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      width: min(1160px, 90%);
+      margin: auto;
     }
     header,
+    section,
     footer {
-      padding: 26px 0;
+      border-bottom: 1px solid #e8e6f2;
     }
     a {
-      color: inherit;
-      text-underline-offset: 4px;
+      text-decoration: none;
+      color: #5942d9;
+      font-weight: 650;
     }
-    header b:before {
-      content: "✓";
-      background: #b42334;
-      color: white;
-      padding: 5px 9px;
-      border-radius: 10px;
-      margin-right: 9px;
+    a:hover {
+      text-decoration: underline;
+    }
+    nav,
+    .logo,
+    .cta,
+    .profile,
+    footer,
+    .row,
+    .tabs {
+      display: flex;
+      align-items: center;
     }
     nav {
-      font-size: 15px;
-    }
-    section {
-      padding: 44px 0;
-      border-top: 1px solid #e9e5e5;
-    }
-    article {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      min-height: 80px;
       gap: 30px;
+      font-size: 14px;
     }
-    article {
-      align-items: center;
-      padding: 55px 0;
+    nav a {
+      color: #57566c;
+    }
+    .logo {
+      margin-right: auto;
+      font-size: 23px;
+      letter-spacing: -1px;
+      color: #222039;
+      font-weight: 800;
+      gap: 5px;
+    }
+    .logo svg {
+      margin-right: 5px;
+    }
+    em,
+    .logo span {
+      font-style: normal;
+      color: #5942d9;
+    }
+    .top {
+      border: 1px solid #c7bef6;
+      color: #5942d9;
+      border-radius: 10px;
+      padding: 9px 17px;
+    }
+    .tag {
+      font:
+        700 12px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 1.35px;
+      color: #5942d9;
+    }
+    i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #8666ed;
+      box-shadow: 0 0 0 5px #5942d912;
+      margin: 0 10px 0 4px;
     }
     h1,
-    h2,
-    h3 {
-      line-height: 1.15;
-      letter-spacing: -0.035em;
-      margin: 0 0 18px;
+    h2 {
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.05em;
+      margin: 20px 0;
     }
     h1 {
-      font-size: clamp(42px, 5vw, 68px);
+      font-size: clamp(42px, 4.85vw, 68px);
     }
     h2 {
-      font-size: 32px;
+      font-size: clamp(30px, 3.2vw, 44px);
+    }
+    p {
+      color: #57566c;
+      margin: 0;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 430px;
+      margin: 0 30px 26px 0;
+    }
+    .cta {
+      background: #5942d9;
+      color: white;
+      border-radius: 13px;
+      gap: 12px;
+      padding: 16px 22px;
+      box-shadow: 0 9px 22px #5942d924;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .cta:hover {
+      background: #432aa9;
+      text-decoration: none;
+    }
+    .row {
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
     }
     small {
       display: block;
-      font-size: 14px;
+      color: #57566c;
+      font-size: 13px;
+      margin-top: 16px;
     }
-    .btn {
-      display: inline-block;
-      background: #b42334;
-      color: white;
-      padding: 13px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: bold;
-      margin: 8px 0 12px;
+    figure {
+      margin: 0;
+      min-width: 0;
     }
-    li {
-      padding: 5px;
+    .frame {
+      display: block;
+      padding: 8px;
+      border-radius: 18px;
+      background: #ffffffd9;
+      box-shadow:
+        0 26px 60px -20px #31236a26,
+        0 0 0 1px #31236a14;
     }
-    ol {
-      padding-left: 24px;
+    .frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1120/723;
+      object-fit: contain;
+      border-radius: 11px;
     }
-    summary {
-      font-weight: bold;
+    .tabs {
+      gap: 6px;
+      justify-content: center;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 0;
+      background: none;
+      font: 600 14px system-ui;
+      color: #57566c;
+      padding: 8px 14px;
+      border-radius: 22px;
       cursor: pointer;
     }
+    button[aria-pressed="true"],
+    button:hover {
+      color: #5942d9;
+      background: #eae6ff;
+    }
+    section {
+      padding: 52px 0;
+    }
+    ol {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding: 0;
+      list-style: none;
+      margin: 30px 0 0;
+    }
+    li {
+      padding-top: 18px;
+    }
+    h3 {
+      margin: 0 0 9px;
+      letter-spacing: -0.02em;
+      font-size: 20px;
+    }
+    h3 em {
+      margin-right: 10px;
+    }
+    li a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 15px;
+    }
     details {
-      padding: 14px 0;
+      margin-top: 24px;
+      color: #57566c;
+      font-size: 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .profile {
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .profile img {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .profile h2 {
+      font-size: 32px;
+      margin: 0 0 4px;
+    }
+    address {
+      font-style: normal;
+    }
+    address div {
+      padding: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    address div + div {
+      border-top: 1px solid #e8e6f2;
+    }
+    address span {
+      color: #57566c;
+      min-width: 100px;
+      font-size: 14px;
+    }
+    address a {
+      font-size: 19px;
+      overflow-wrap: anywhere;
+    }
+    .zalo {
+      font-size: 14px;
+      border: 1px solid #c7bef6;
+      border-radius: 24px;
+      padding: 5px 12px;
     }
     footer {
+      padding: 26px 0;
+      justify-content: space-between;
+      color: #57566c;
       font-size: 14px;
-      border-top: 1px solid #e9e5e5;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    @media (max-width: 740px) {
-      article {
+    @media (max-width: 940px) {
+      .hero,
+      #contact {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero {
+        padding: 40px 0;
+      }
+      .hero p {
+        max-width: 580px;
+      }
+      .top {
+        display: none;
+      }
+      ol {
+        gap: 20px;
+      }
+    }
+    @media (max-width: 680px) {
+      nav {
+        gap: 14px;
+        min-height: 66px;
+        font-size: 13px;
+      }
+      .logo {
+        font-size: 19px;
+      }
+      .logo svg {
+        width: 27px;
+        margin-right: 2px;
+      }
+      nav a[href="#app"] {
+        display: none;
+      }
+      h1 {
+        font-size: clamp(36px, 10vw, 48px);
+      }
+      .hero p {
+        font-size: 16px;
+        margin: 0 0 20px;
+      }
+      .row {
+        gap: 13px;
+      }
+      .cta {
+        padding: 14px 16px;
+        font-size: 16px;
+      }
+      ol {
         grid-template-columns: 1fr;
       }
-      article {
-        padding: 25px 0;
-      }
       section {
-        padding: 30px 0;
+        padding: 36px 0;
+      }
+      button {
+        padding: 7px 10px;
+        font-size: 13px;
+      }
+      .profile img {
+        width: 78px;
+        height: 78px;
+      }
+      address span {
+        width: 100%;
+      }
+      address div {
+        gap: 8px;
+      }
+      .profile h2 {
+        font-size: 26px;
+      }
+      .profile p {
+        font-size: 14px;
       }
     }
-    body {
-      max-width: 1300px;
-      color: #242329;
-      background: #fff;
+    @media (max-width: 370px) {
+      nav a[href="#guide"] {
+        display: none;
+      }
     }
-    header b:before,
-    .btn {
-      background: #b42334;
+    .iplink {
+      display: inline-block;
+      margin-top: 22px;
     }
-    a {
-      color: #b42334;
+    @media (max-width: 800px) {
+      nav a[href="#app"] {
+        display: none;
+      }
     }
-    article {
-      grid-template-columns: 4fr 6fr;
+    @media (max-width: 520px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 14px 0;
+        gap: 10px;
+      }
+      .logo {
+        width: 100%;
+      }
+      nav a[href="#guide"] {
+        display: inline;
+      }
+      .hero {
+        padding-top: 26px;
+      }
     }
-    h1 {
-      font-size: clamp(40px, 4.2vw, 61px);
-    }
-    .photo {
-      display: block;
-      position: relative;
-      cursor: zoom-in;
-      box-shadow: 0 12px 32px #40262914;
-      border: 1px solid #e9e5e5;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .photo img {
-      width: 100%;
-      display: block;
-    }
-    .photo span {
-      position: absolute;
-      right: 5px;
-      bottom: 5px;
-      color: white;
-      background: #302627dd;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 12px;
-    }
-    .step {
-      display: grid;
-      align-items: center;
-      grid-template-columns: 36% 1fr;
-      gap: 4%;
-      padding: 38px 0;
-      border-bottom: 1px solid #e9e5e5;
-    }
-    .step small {
-      color: #b42334;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .step h3 {
-      font-size: 26px;
-    }
-    .step p {
+    #contact {
       font-size: 16px;
+      color: #222039;
     }
-    .role,
-    .toc {
+    #contact,
+    .credits {
+      width: 100%;
+    }
+    footer {
+      padding-top: 0;
+    }
+    .credits {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding-top: 14px;
+    }
+    header {
+      width: min(1160px, 90%);
+      margin: auto;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+    }
+    header a {
+      color: #222039;
+    }
+    main {
+      max-width: 980px;
+    }
+    section {
+      padding: 32px 0;
+    }
+    #cai,
+    .step {
+      display: grid;
+      grid-template-columns: 1fr 29%;
+      gap: 6%;
+      align-items: center;
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 46px);
+      margin: 0 0 14px;
+    }
+    h2 {
+      font-size: 28px;
+    }
+    h3 {
+      font-size: 21px;
+    }
+    em {
+      margin-right: 12px;
+    }
+    .btn {
+      display: inline-block;
+      background: #5942d9;
+      border-radius: 10px;
+      padding: 11px 18px;
+      color: white;
+      margin-top: 18px;
+    }
+    #dung {
+      width: 100%;
+      gap: 6px;
+      min-height: 70px;
+    }
+    #dung a {
+      padding: 9px 20px;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    #dung a.active {
+      background: #eae6ff;
+      color: #432aa9;
     }
     .role {
-      justify-content: space-between;
-      padding: 16px 0 0;
-      margin-top: 22px;
+      padding: 0;
     }
     .role h2 {
       margin: 0;
+      font-size: 0;
     }
-    .toc {
-      padding: 18px 0;
-      font-size: 15px;
+    .step {
+      padding: 23px 0;
+      border-top: 1px solid #e8e6f2;
+      scroll-margin-top: 12px;
     }
-    .toc a {
-      padding: 5px 12px;
-      background: #f7f5f5;
-      border-radius: 8px;
-      text-decoration: none;
+    .photo {
+      position: relative;
+      display: block;
     }
-    .toc a:hover {
-      background: #fcecee;
+    .photo img {
+      display: block;
+      width: 100%;
+      border: 1px solid #e8e6f2;
+      border-radius: 10px;
+    }
+    .photo span {
+      position: absolute;
+      bottom: 4px;
+      right: 5px;
+      background: white;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    details {
+      font-size: 16px;
+      margin-top: 12px;
+    }
+    summary {
+      color: #5035ad;
+    }
+    #ip ol {
+      display: block;
+      list-style: decimal;
+      padding-left: 20px;
+      margin: 0;
+    }
+    #ip li {
+      padding: 5px 0;
+    }
+    #ip p {
+      margin: 8px 0;
+    }
+    #contact {
+      display: grid;
+      grid-template-columns: 46% 54%;
+      align-items: center;
+    }
+    footer h2 {
+      font-size: 30px;
+    }
+    @media (max-width: 700px) {
+      header {
+        padding: 16px 0;
+      }
+      header nav {
+        min-height: 36px;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+      }
+      #cai,
+      .step,
+      #contact {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .photo {
+        width: min(65%, 240px);
+      }
+      #cai .photo {
+        display: none;
+      }
+      #dung {
+        flex-wrap: nowrap;
+      }
+      #dung a {
+        padding: 8px 12px;
+      }
+      h3 {
+        font-size: 19px;
+      }
+    }
+    @media print {
+      .role[hidden] {
+        display: block;
+      }
+      .role h2 {
+        font-size: 24px;
+      }
+      .step {
+        break-inside: avoid;
+      }
     }
     dialog {
       padding: 0;
-      border: 0;
+      border: none;
       background: transparent;
       max-width: 97vw;
       max-height: 95vh;
@@ -214,7 +563,7 @@
       max-height: 85vh;
     }
     dialog::backdrop {
-      background: #302627dd;
+      background: #211a51df;
     }
     dialog button {
       display: block;
@@ -241,118 +590,25 @@
     body:has(dialog[open]) {
       overflow: hidden;
     }
-    summary {
-      padding: 5px 0;
+    header nav {
+      width: auto;
+      margin: 0;
     }
-    section {
-      border-color: #e9e5e5;
-    }
-    @media (max-width: 800px) {
-      .step,
-      article {
-        grid-template-columns: 1fr;
-        gap: 18px;
+    @media (max-width: 700px) {
+      header nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 5px;
       }
-      .step {
-        padding: 25px 0;
-      }
-      nav {
-        gap: 13px;
-        font-size: 14px;
-      }
-      .role h2 {
-        font-size: 26px;
-      }
-    }
-    @media print {
-      .step {
-        break-inside: avoid;
-      }
-      .photo span,
-      .toc,
-      nav {
-        display: none;
-      }
-    }
-    body {
-      max-width: 1290px;
-      font:
-        16px/1.6 "Segoe UI",
-        system-ui,
-        sans-serif;
-    }
-    header {
-      border-bottom: 1px solid #e9e5e5;
-      padding: 20px 0;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      font-size: 23px;
-      letter-spacing: -1px;
-      color: #242329;
-      font-weight: 800;
-      gap: 5px;
-    }
-    .logo svg {
-      margin-right: 5px;
-    }
-    .logo span {
-      color: #b42334;
-    }
-    a {
-      text-decoration: none;
-      font-weight: 650;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    nav a {
-      font-size: 14px;
-      color: #58565e;
-    }
-    .btn {
-      color: white;
-    }
-    #ip {
-      padding: 24px 0;
-      max-width: 78ch;
-      scroll-margin-top: 16px;
-    }
-    #ip h3 {
-      font-size: 24px;
-    }
-    #ip ol {
-      margin-bottom: 0;
-    }
-    #ip li {
-      padding: 3px;
-    }
-    #ip summary {
-      color: #242329;
-    }
-    #ip details {
-      padding: 6px 0;
-    }
-    @media (max-width: 600px) {
-      .logo {
-        font-size: 19px;
-      }
-      nav {
-        gap: 12px;
-      }
-      .logo svg {
-        width: 27px;
-      }
-      h1 {
-        font-size: 36px;
+      header nav a {
+        font-size: 13px;
       }
     }
   </style>
   <header>
     <a class="logo" href="https://marcustr98.github.io/giao-viec-nhanh/"
       ><svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true">
-        <rect x="1" y="1" width="34" height="34" rx="10" fill="#b42334" />
+        <rect x="1" y="1" width="34" height="34" rx="10" fill="#5942d9" />
         <path
           d="m9 18 6 6 12-13"
           stroke="white"
@@ -364,427 +620,342 @@
       >Giao việc <span>nhanh</span></a
     >
     <nav>
-      <a href="https://marcustr98.github.io/giao-viec-nhanh/">Trang chủ</a>
-      <a href="#ip">Tìm IP</a><a href="#quan-ly">Quản lý</a
-      ><a href="#nhan-vien">Nhân viên</a><a href="#loi">Trợ giúp</a>
+      <a href="#cai">Cài đặt</a><a href="#ip">Tìm IP</a
+      ><a href="#loi">Trợ giúp</a><a href="#contact">Liên hệ</a>
     </nav>
   </header>
   <main>
-    <article>
+    <section id="cai">
       <div>
         <h1>Cài đặt và sử dụng</h1>
         <p>
-          <a href="#quan-ly">Tôi là quản lý →</a>　<a href="#nhan-vien"
-            >Tôi là nhân viên →</a
-          >
+          Kết nối các máy vào cùng mạng Wi-Fi hoặc mạng dây. Mở tệp
+          <b>GiaoViecNhanh-Setup.exe</b> trên từng máy. Cài máy quản lý trước.
         </p>
         <a
           class="btn"
-          id="download"
           href="https://github.com/MarcusTr98/giao-viec-nhanh/releases/download/v0.3.0-beta.1/GiaoViecNhanh-Setup.exe"
-          >Tải bản thử nghiệm Windows x64 ↓</a
-        >
-        <small id="status">Beta · Chưa ký số · Chỉ dùng dữ liệu mẫu.</small>
+          >Tải cho Windows x64 ↓</a
+        ><small>Bản thử nghiệm · Chưa ký số · Chỉ dùng dữ liệu mẫu</small>
       </div>
       <a class="photo" href="images/board.png"
         ><img
-          fetchpriority="high"
+          loading="lazy"
           src="images/board.png"
-          alt="Tổng quan công việc của quản lý"
-        /><span>↗ Phóng to</span></a
+          alt="Tổng quan công việc"
+        /><span>Phóng to ↗</span></a
       >
-    </article>
-    <section id="cai">
-      <h2>Cài cùng một bản trên tất cả các máy</h2>
-      <ol>
-        <li>Kết nối các máy vào cùng Wi-Fi hoặc mạng dây của cơ quan.</li>
-        <li>
-          Mở thư mục <b>Tải xuống</b>, nhấp đúp vào
-          <b>GiaoViecNhanh-Setup.exe</b>. Nếu máy báo thiếu
-          <a href="https://developer.microsoft.com/microsoft-edge/webview2/"
-            >WebView2</a
-          >, nhờ bộ phận kỹ thuật cài giúp.
-        </li>
-        <li>
-          Khi thấy <b>Kết nối nội bộ</b>, thiết lập máy quản lý trước. Nhân viên
-          chờ nhận IP, mã ghép và tài khoản.
-        </li>
-      </ol>
     </section>
-    <section id="dung">
-      <h2>Chọn vai trò của bạn</h2>
-      <p>
-        Ảnh chụp ứng dụng v0.3.0-beta.1 trên macOS với dữ liệu mẫu. Cửa sổ và
-        hộp chọn tệp trên Windows có thể khác.
-      </p>
-      <div class="role" id="quan-ly">
-        <h2>Quản lý</h2>
-        <a href="#nhan-vien">Xem hướng dẫn nhân viên →</a>
-      </div>
-      <div class="toc">
-        <a href="#host">1. Khởi tạo máy chủ</a
-        ><a href="#system">2. Đặt tên và logo đơn vị</a
-        ><a href="#staff">3. Tạo tài khoản nhân viên</a
-        ><a href="#pair">4. Gửi thông tin ghép máy</a
-        ><a href="#assign">5. Giao nhiệm vụ đầu tiên</a
-        ><a href="#approve">6. Đọc báo cáo và phản hồi</a
-        ><a href="#done">7. Kiểm tra kết quả</a>
-      </div>
-      <aside id="ip">
-        <h3>Cách tìm địa chỉ IP máy quản lý</h3>
-        <p>
-          IP là dãy số giúp máy nhân viên tìm đúng máy quản lý. Chỉ cần xem trên
-          <b>máy quản lý</b>.
-        </p>
-        <ol>
-          <li>
-            Trên bàn phím, giữ phím <b>Windows</b> (hình cửa sổ) rồi nhấn
-            <b>I</b> để mở Cài đặt.
-          </li>
-          <li>
-            Chọn <b>Mạng &amp; Internet</b>. Dùng Wi-Fi thì chọn
-            <b>Wi-Fi</b> rồi bấm tên mạng đang kết nối. Dùng dây mạng thì chọn
-            <b>Ethernet</b> rồi chọn mạng đang dùng.
-          </li>
-          <li>
-            Tìm dòng <b>Địa chỉ IPv4</b> (IPv4 address). Ghi lại cả bốn nhóm số
-            và dấu chấm. Ví dụ <b>192.168.1.10</b> chỉ để minh họa, hãy dùng số
-            trên máy mình.
-          </li>
-          <li>
-            Quay lại Giao việc nhanh, chọn <b>Máy chủ</b> rồi chọn đúng dãy số
-            vừa ghi. Bỏ qua <b>127.0.0.1</b>.
-          </li>
-        </ol>
-        <details>
-          <summary>Đã cài xong và muốn xem lại IP?</summary>
-          Mở <b>Hệ thống</b>, kéo xuống dòng <b>Ghép máy trạm</b>. Dãy số bên
-          cạnh là IP đã chọn. Bấm vào dòng đó rồi chọn <b>Sao chép mã ghép</b>.
-          Gửi cả IP và mã cho nhân viên qua kênh nội bộ.
-          <a href="#pair">Xem ảnh minh họa →</a>
-        </details>
-        <a href="#host">Tiếp tục trên máy quản lý ↓</a> ·
-        <a href="#client">Nhập IP trên máy nhân viên ↓</a>
-      </aside>
-      <div class="step" id="host">
+    <nav id="dung">
+      <a href="#quan-ly">Quản lý</a><a href="#nhan-vien">Nhân viên</a>
+    </nav>
+    <section class="role" id="quan-ly">
+      <h2>Quản lý</h2>
+      <article class="step" id="host">
         <div>
-          <small>Quản lý · Bước 1/7</small>
-          <h3>Khởi tạo máy chủ</h3>
+          <h3><em>01</em>Tạo máy chủ</h3>
           <p>
-            Chọn <b>Máy chủ</b> trên đúng một máy. Chọn
-            <a href="#ip">địa chỉ IP vừa tìm</a> trong danh sách.
+            Trên máy quản lý, chọn <b>Máy chủ</b> và địa chỉ IP của máy. Tạo tài
+            khoản quản lý, bấm <b>Tiếp tục</b> rồi đăng nhập. Giữ máy này chạy
+            khi cả nhóm làm việc.
           </p>
-          <p>
-            Tạo tên đăng nhập và mật khẩu quản lý, bấm <b>Tiếp tục</b> rồi đăng
-            nhập. Giữ máy này chạy trong giờ làm việc.
-          </p>
-          <a href="#quan-ly">↑ Các bước</a>
+          <details id="ip">
+            <summary>Xem địa chỉ IP ở đâu?</summary>
+            <p>
+              Nếu đã đăng nhập, vào <b>Hệ thống → Ghép máy trạm</b>. Dãy số bên
+              cạnh là IP máy chủ.
+            </p>
+            <p><b>Nếu mới cài lần đầu</b>, làm trên máy quản lý.</p>
+            <ol>
+              <li>Giữ phím có hình cửa sổ Windows rồi nhấn chữ <b>I</b>.</li>
+              <li>
+                Chọn <b>Mạng &amp; Internet</b>. Chọn <b>Wi-Fi</b> và tên mạng
+                đang dùng. Nếu cắm dây mạng, chọn <b>Ethernet</b>.
+              </li>
+              <li>
+                Tìm <b>Địa chỉ IPv4</b>. Ghi lại đủ bốn nhóm số, kể cả dấu chấm.
+              </li>
+              <li>
+                Quay lại ứng dụng và chọn đúng dãy số đó. Không chọn
+                <b>127.0.0.1</b> khi kết nối nhiều máy.
+              </li>
+            </ol>
+          </details>
         </div>
         <a class="photo" href="images/host.png"
-          ><img
-            loading="lazy"
-            src="images/host.png"
-            alt="Khởi tạo máy chủ"
-          /><span>↗ Phóng to</span></a
+          ><img loading="lazy" src="images/host.png" alt="Tạo máy chủ" /><span
+            >Phóng to ↗</span
+          ></a
         >
-      </div>
-      <div class="step" id="system">
+      </article>
+      <article class="step" id="system">
         <div>
-          <small>Quản lý · Bước 2/7</small>
-          <h3>Đặt tên và logo đơn vị</h3>
+          <h3><em>02</em>Đặt tên đơn vị</h3>
           <p>
-            Vào <b>Hệ thống → Thông tin đơn vị</b>. Nhập tên nhóm, chọn logo PNG
-            tối đa 512 × 512 pixel và 64 KB. Bấm <b>Lưu đơn vị</b>.
+            Vào <b>Hệ thống → Thông tin đơn vị</b>. Nhập tên, chọn logo nếu có
+            rồi bấm <b>Lưu đơn vị</b>. Logo dùng ảnh PNG tối đa 512 × 512 pixel
+            và 64 KB.
           </p>
-          <p>
-            Kiểm tra tên ở góc trên bên trái. Các máy trạm sẽ cập nhật sau khi
-            kết nối.
-          </p>
-          <a href="#quan-ly">↑ Các bước</a>
         </div>
         <a class="photo" href="images/system.png"
           ><img
             loading="lazy"
             src="images/system.png"
-            alt="Đặt tên và logo đơn vị"
-          /><span>↗ Phóng to</span></a
+            alt="Đặt tên đơn vị"
+          /><span>Phóng to ↗</span></a
         >
-      </div>
-      <div class="step" id="staff">
+      </article>
+      <article class="step" id="staff">
         <div>
-          <small>Quản lý · Bước 3/7</small>
-          <h3>Tạo tài khoản nhân viên</h3>
+          <h3><em>03</em>Thêm nhân viên</h3>
           <p>
-            Mở <b>Nhân sự → + Thêm nhân viên</b>. Điền họ tên, tên đăng nhập
-            không dấu, đơn vị và mật khẩu. Bấm <b>Thêm người</b>.
+            Chọn <b>Nhân sự → + Thêm nhân viên</b>. Điền họ tên, tên đăng nhập
+            không dấu, đơn vị và mật khẩu. Bấm <b>Thêm người</b> rồi gửi riêng
+            tài khoản cho từng người.
           </p>
-          <p>
-            Lặp lại cho 9 người. Gửi riêng thông tin đăng nhập cho từng người.
-            Không chia sẻ tài khoản quản lý.
-          </p>
-          <a href="#quan-ly">↑ Các bước</a>
         </div>
         <a class="photo" href="images/staff.png"
           ><img
             loading="lazy"
             src="images/staff.png"
-            alt="Tạo tài khoản nhân viên"
-          /><span>↗ Phóng to</span></a
+            alt="Thêm nhân viên"
+          /><span>Phóng to ↗</span></a
         >
-      </div>
-      <div class="step" id="pair">
+      </article>
+      <article class="step" id="pair">
         <div>
-          <small>Quản lý · Bước 4/7</small>
-          <h3>Gửi thông tin ghép máy</h3>
+          <h3><em>04</em>Gửi IP và mã ghép</h3>
           <p>
-            Trong <b>Hệ thống</b>, mở <b>Ghép máy trạm</b> và bấm
-            <b>Sao chép mã ghép</b>. Chuyển IP hiện ở dòng tiêu đề cùng toàn bộ
-            mã qua kênh nội bộ tin cậy.
+            Vào <b>Hệ thống → Ghép máy trạm</b>. Ghi lại dãy số bên cạnh và bấm
+            <b>Sao chép mã ghép</b>. Gửi cả hai qua kênh nội bộ cho nhân viên.
           </p>
-          <p>
-            Nhờ nhân viên làm theo <a href="#nhan-vien">hướng dẫn máy trạm</a>.
-            Mã ghép dùng để xác nhận máy chủ, mật khẩu dùng để đăng nhập.
-          </p>
-          <a href="#quan-ly">↑ Các bước</a>
         </div>
         <a class="photo" href="images/pair.png"
           ><img
             loading="lazy"
             src="images/pair.png"
-            alt="Gửi thông tin ghép máy"
-          /><span>↗ Phóng to</span></a
+            alt="Gửi IP và mã ghép"
+          /><span>Phóng to ↗</span></a
         >
-      </div>
-      <div class="step" id="assign">
+      </article>
+      <article class="step" id="assign">
         <div>
-          <small>Quản lý · Bước 5/7</small>
-          <h3>Giao nhiệm vụ đầu tiên</h3>
+          <h3><em>05</em>Giao việc</h3>
           <p>
-            Trong <b>Nhiệm vụ → Danh sách</b>, nhập tên việc, chọn người nhận,
-            ngày và giờ hạn. Giữ <b>Không lặp</b> cho việc một lần, rồi bấm
-            <b>Giao việc</b>.
+            Mở <b>Nhiệm vụ → Danh sách</b>. Nhập tên việc, chọn người nhận và
+            hạn hoàn thành. Bấm <b>Giao việc</b>.
           </p>
-          <p>
-            Kiểm tra thẻ <b>Mới giao</b>. Thử với một nhân viên trước và nhờ
-            người đó xác nhận đã thấy việc.
-          </p>
-          <a href="#quan-ly">↑ Các bước</a>
         </div>
         <a class="photo" href="images/assign.png"
-          ><img
-            loading="lazy"
-            src="images/assign.png"
-            alt="Giao nhiệm vụ đầu tiên"
-          /><span>↗ Phóng to</span></a
+          ><img loading="lazy" src="images/assign.png" alt="Giao việc" /><span
+            >Phóng to ↗</span
+          ></a
         >
-      </div>
-      <div class="step" id="approve">
+      </article>
+      <article class="step" id="approve">
         <div>
-          <small>Quản lý · Bước 6/7</small>
-          <h3>Đọc báo cáo và phản hồi</h3>
+          <h3><em>06</em>Duyệt báo cáo</h3>
           <p>
-            Chọn <b>Chờ duyệt</b> hoặc tìm tên việc trong <b>Nhiệm vụ</b>. Đọc
-            báo cáo và xem tệp đính kèm nếu có.
+            Trong <b>Nhiệm vụ</b>, chọn <b>Chờ duyệt</b>. Đọc báo cáo rồi bấm
+            <b>Phê duyệt</b>. Nếu cần sửa, ghi lý do và bấm <b>Làm lại</b>.
           </p>
-          <p>
-            Nếu đạt, bấm <b>Phê duyệt</b>. Nếu cần sửa, nhập lý do cụ thể rồi
-            bấm <b>Làm lại</b>. Việc sẽ trở về <b>Đang làm</b>.
-          </p>
-          <a href="#quan-ly">↑ Các bước</a>
         </div>
         <a class="photo" href="images/approve.png"
           ><img
             loading="lazy"
             src="images/approve.png"
-            alt="Đọc báo cáo và phản hồi"
-          /><span>↗ Phóng to</span></a
+            alt="Duyệt báo cáo"
+          /><span>Phóng to ↗</span></a
         >
-      </div>
-      <div class="step" id="done">
+      </article>
+      <article class="step" id="done">
         <div>
-          <small>Quản lý · Bước 7/7</small>
-          <h3>Kiểm tra kết quả</h3>
+          <h3><em>07</em>Kiểm tra và sao lưu</h3>
           <p>
-            Tìm lại việc đã duyệt. Thẻ cần hiển thị <b>Đã duyệt</b> và tiến độ
-            100%. Mở <b>Lịch sử</b> để kiểm tra các lần cập nhật.
+            Việc hoàn thành sẽ hiện <b>Đã duyệt</b>. Trên máy chủ, chọn
+            <b>Hệ thống → Sao lưu</b>. Cất tệp sao lưu ở nơi an toàn vì tệp chưa
+            mã hóa.
           </p>
-          <p>
-            Cuối buổi, vào <b>Hệ thống → Sao lưu</b> trên máy chủ. Cất tệp .db ở
-            nơi được bảo vệ vì bản sao chưa mã hóa.
-          </p>
-          <a href="#quan-ly">↑ Các bước</a>
         </div>
         <a class="photo" href="images/done.png"
           ><img
             loading="lazy"
             src="images/done.png"
-            alt="Kiểm tra kết quả"
-          /><span>↗ Phóng to</span></a
+            alt="Kiểm tra và sao lưu"
+          /><span>Phóng to ↗</span></a
         >
-      </div>
-      <div class="role" id="nhan-vien">
-        <h2>Nhân viên</h2>
-        <a href="#quan-ly">Xem hướng dẫn quản lý →</a>
-      </div>
-      <div class="toc">
-        <a href="#client">1. Kết nối máy trạm</a
-        ><a href="#login">2. Đăng nhập tài khoản cá nhân</a
-        ><a href="#accept">3. Xác nhận đã nhận việc</a
-        ><a href="#report">4. Lưu tiến độ hoặc gửi duyệt</a
-        ><a href="#sent">5. Theo dõi phản hồi</a>
-      </div>
-      <div class="step" id="client">
+      </article>
+    </section>
+    <section class="role" id="nhan-vien">
+      <h2>Nhân viên</h2>
+      <article class="step" id="client">
         <div>
-          <small>Nhân viên · Bước 1/5</small>
-          <h3>Kết nối máy trạm</h3>
+          <h3><em>01</em>Kết nối với máy quản lý</h3>
           <p>
-            Chọn <b>Máy trạm</b>. Nhập IP máy chủ do quản lý cung cấp, dán toàn
-            bộ mã ghép vào ô bên dưới và bấm <b>Tiếp tục</b>.
+            Chọn <b>Máy trạm</b>. Nhập IP và dán mã ghép do quản lý gửi. Bấm
+            <b>Tiếp tục</b>. Không nhập IP máy của bạn.
           </p>
-          <p>
-            Nếu chưa có IP hoặc mã, nhờ quản lý mở
-            <a href="#pair">Ghép máy trạm</a>. Đừng chọn Máy chủ trên máy nhân
-            viên.
-          </p>
-          <a href="#nhan-vien">↑ Các bước</a>
         </div>
         <a class="photo" href="images/client.png"
           ><img
             loading="lazy"
             src="images/client.png"
-            alt="Kết nối máy trạm"
-          /><span>↗ Phóng to</span></a
+            alt="Kết nối với máy quản lý"
+          /><span>Phóng to ↗</span></a
         >
-      </div>
-      <div class="step" id="login">
+      </article>
+      <article class="step" id="login">
         <div>
-          <small>Nhân viên · Bước 2/5</small>
-          <h3>Đăng nhập tài khoản cá nhân</h3>
+          <h3><em>02</em>Đăng nhập</h3>
           <p>
-            Nhập tên đăng nhập và mật khẩu riêng được cấp, rồi chọn
-            <b>Đăng nhập</b>. Tên trong hình chỉ là ví dụ.
+            Nhập tên đăng nhập và mật khẩu được cấp. Bấm <b>Đăng nhập</b>, sau
+            đó mở <b>Nhiệm vụ</b> để xem tất cả công việc.
           </p>
-          <p>
-            Mở <b>Việc hôm nay</b> để xem hạn gần. Để xem cả những việc chưa đến
-            hạn, chọn <b>Nhiệm vụ</b>.
-          </p>
-          <a href="#nhan-vien">↑ Các bước</a>
         </div>
         <a class="photo" href="images/login.png"
-          ><img
-            loading="lazy"
-            src="images/login.png"
-            alt="Đăng nhập tài khoản cá nhân"
-          /><span>↗ Phóng to</span></a
+          ><img loading="lazy" src="images/login.png" alt="Đăng nhập" /><span
+            >Phóng to ↗</span
+          ></a
         >
-      </div>
-      <div class="step" id="accept">
+      </article>
+      <article class="step" id="accept">
         <div>
-          <small>Nhân viên · Bước 3/5</small>
-          <h3>Xác nhận đã nhận việc</h3>
+          <h3><em>03</em>Nhận việc</h3>
           <p>
-            Trong <b>Nhiệm vụ → Danh sách</b>, tìm thẻ <b>Mới giao</b>. Kiểm tra
-            tên việc, giờ hạn và tài liệu kèm theo. Bấm <b>Đã rõ</b>.
+            Chọn việc có nhãn <b>Mới giao</b>. Xem hạn và tài liệu, sau đó bấm
+            <b>Đã rõ</b>. Việc sẽ chuyển sang <b>Đang làm</b>.
           </p>
-          <p>
-            Khi thẻ chuyển sang <b>Đang làm</b>, bạn có thể ghi kết quả và cập
-            nhật tiến độ.
-          </p>
-          <a href="#nhan-vien">↑ Các bước</a>
         </div>
         <a class="photo" href="images/accept.png"
-          ><img
-            loading="lazy"
-            src="images/accept.png"
-            alt="Xác nhận đã nhận việc"
-          /><span>↗ Phóng to</span></a
+          ><img loading="lazy" src="images/accept.png" alt="Nhận việc" /><span
+            >Phóng to ↗</span
+          ></a
         >
-      </div>
-      <div class="step" id="report">
+      </article>
+      <article class="step" id="report">
         <div>
-          <small>Nhân viên · Bước 4/5</small>
-          <h3>Lưu tiến độ hoặc gửi duyệt</h3>
+          <h3><em>04</em>Cập nhật và gửi báo cáo</h3>
           <p>
-            Nhập <b>Kết quả thực hiện</b> và phần trăm đã làm. Ví dụ, công việc
-            đạt 80% thì bấm <b>Lưu</b> để tiếp tục sau.
+            Nhập kết quả và phần trăm đã làm. Bấm <b>Lưu</b> nếu còn làm tiếp.
+            Khi hoàn tất, ghi báo cáo và bấm <b>Gửi duyệt</b>.
           </p>
-          <p>
-            Khi hoàn tất, cập nhật nội dung báo cáo, đính kèm một PDF tối đa 2
-            MB nếu cần và bấm <b>Gửi duyệt</b>. Ứng dụng sẽ đặt tiến độ thành
-            100%.
-          </p>
-          <a href="#nhan-vien">↑ Các bước</a>
         </div>
         <a class="photo" href="images/report.png"
           ><img
             loading="lazy"
             src="images/report.png"
-            alt="Lưu tiến độ hoặc gửi duyệt"
-          /><span>↗ Phóng to</span></a
+            alt="Cập nhật và gửi báo cáo"
+          /><span>Phóng to ↗</span></a
         >
-      </div>
-      <div class="step" id="sent">
+      </article>
+      <article class="step" id="sent">
         <div>
-          <small>Nhân viên · Bước 5/5</small>
-          <h3>Theo dõi phản hồi</h3>
+          <h3><em>05</em>Xem phản hồi</h3>
           <p>
-            Trạng thái <b>Chờ duyệt</b> xác nhận đã gửi báo cáo. Chỉ khi quản lý
-            chấp thuận, thẻ mới chuyển sang <b>Đã duyệt</b>.
+            <b>Chờ duyệt</b> nghĩa là đã gửi báo cáo. Nếu việc trở về
+            <b>Đang làm</b>, mở <b>Lịch sử</b> để xem lý do, sửa rồi gửi lại.
+            Khi thấy <b>Đã duyệt</b>, việc đã xong.
           </p>
-          <p>
-            Nếu việc trở về <b>Đang làm</b>, mở <b>Lịch sử</b> để xem lý do. Sửa
-            kết quả và bấm <b>Gửi duyệt</b> lần nữa.
-          </p>
-          <a href="#nhan-vien">↑ Các bước</a>
         </div>
         <a class="photo" href="images/sent.png"
-          ><img
-            loading="lazy"
-            src="images/sent.png"
-            alt="Theo dõi phản hồi"
-          /><span>↗ Phóng to</span></a
+          ><img loading="lazy" src="images/sent.png" alt="Xem phản hồi" /><span
+            >Phóng to ↗</span
+          ></a
         >
-      </div>
+      </article>
     </section>
     <dialog><button autofocus>Đóng ×</button><img alt="" /></dialog>
     <section id="loi">
-      <h2>Khi cần hỗ trợ</h2>
-      <details open>
-        <summary>Cùng Wi-Fi mà không kết nối được?</summary>
-        Kiểm tra máy quản lý còn chạy, IP hiện tại và mã ghép. Wi-Fi khách có
-        thể chặn liên lạc giữa các máy. Nhờ kỹ thuật kiểm tra TCP 18443 trong
-        mạng nội bộ. Không mở cổng ra Internet.
+      <h2>Trợ giúp</h2>
+      <details>
+        <summary>Máy báo thiếu WebView2?</summary>
+        Nhờ kỹ thuật cài
+        <a href="https://developer.microsoft.com/microsoft-edge/webview2/"
+          >WebView2 Runtime x64 của Microsoft</a
+        >, rồi mở lại bộ cài.
+      </details>
+      <details>
+        <summary>Máy trạm không kết nối được?</summary>
+        Kiểm tra máy quản lý còn mở ứng dụng và cả hai máy đang cùng mạng. Đối
+        chiếu <a href="#ip">IP</a> và mã ghép. Nếu vẫn lỗi, nhờ kỹ thuật kiểm
+        tra mạng nội bộ.
       </details>
       <details>
         <summary>Máy quản lý đổi IP?</summary>
-        Chọn lại IP trên máy chủ. Trên máy trạm, chọn Đổi kết nối rồi nhập IP
-        mới và mã ghép do quản lý cung cấp.
-      </details>
-      <details>
-        <summary>Sao lưu và nâng cấp thế nào?</summary>
-        Trên máy chủ vào Hệ thống → Sao lưu. Bản sao .db chưa mã hóa, cần giữ
-        trên thiết bị được bảo vệ. Giữ riêng cấu hình và khóa định danh. Thử
-        phục hồi trên máy riêng trước khi nâng cấp. Thoát hẳn ứng dụng từ khay
-        hệ thống rồi cài cùng phiên bản trên cả nhóm.
-      </details>
-      <details>
-        <summary>Báo lỗi ở đâu?</summary>
-        Gửi
-        <a href="https://github.com/MarcusTr98/giao-viec-nhanh/issues"
-          >mô tả lỗi</a
-        >
-        kèm phiên bản Windows và bước tái hiện. Đây là nơi công khai. Không gửi
-        mật khẩu, mã ghép, IP, dữ liệu hoặc ảnh chụp nội bộ.
+        Chọn IP mới trên máy chủ. Trên máy trạm, chọn <b>Đổi kết nối</b> rồi
+        nhập IP và mã ghép quản lý gửi.
       </details>
     </section>
   </main>
   <footer>
-    Marcus Tran · Giao việc nhanh<a
-      href="https://github.com/MarcusTr98/giao-viec-nhanh/releases"
-      >Lịch sử phiên bản ↗</a
-    >
+    <section id="contact">
+      <div>
+        <div class="tag">LIÊN HỆ CÔNG VIỆC</div>
+        <div class="profile">
+          <img
+            src="https://marcustr98.github.io/USB-Sentry-Download/marcus-tran.jpg"
+            alt="Marcus Tran"
+            width="96"
+            height="96"
+            loading="lazy"
+          />
+          <div>
+            <h2>Marcus Tran</h2>
+            <p>Nhà phát triển Giao việc nhanh</p>
+          </div>
+        </div>
+      </div>
+      <address>
+        <div>
+          <span>SĐT / Zalo</span><a href="tel:+84907640098">0907.640.098</a
+          ><a
+            class="zalo"
+            href="https://zalo.me/84907640098"
+            target="_blank"
+            rel="noopener"
+            >Mở Zalo ↗</a
+          >
+        </div>
+        <div>
+          <span>Email</span
+          ><a href="mailto:marcus.tran2202@gmail.com"
+            >marcus.tran2202@gmail.com</a
+          >
+        </div>
+      </address>
+    </section>
+    <div class="credits">
+      Giao việc nhanh　 /　 Marcus Tran<a
+        href="https://github.com/MarcusTr98/giao-viec-nhanh/releases"
+        >Lịch sử phiên bản &amp; SHA-256 ↗</a
+      >
+    </div>
   </footer>
   <script>
+    function selectRole() {
+      const target = document.getElementById(location.hash.slice(1));
+      const role = target?.closest(".role") || document.querySelector(".role");
+      document
+        .querySelectorAll(".role")
+        .forEach((r) => (r.hidden = r !== role));
+      document.querySelectorAll("#dung a").forEach((a) => {
+        a.classList.toggle("active", a.hash === "#" + role.id);
+        a.setAttribute(
+          "aria-current",
+          a.hash === "#" + role.id ? "true" : "false",
+        );
+      });
+      if (target?.id === "ip") target.open = true;
+      if (target)
+        requestAnimationFrame(() =>
+          (target === role
+            ? document.querySelector("#dung")
+            : target
+          ).scrollIntoView(),
+        );
+    }
+    window.addEventListener("hashchange", selectRole);
+    selectRole();
     const popup = document.querySelector("dialog"),
       full = popup.querySelector("img");
     document.querySelectorAll(".photo").forEach(
