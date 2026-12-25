@@ -49,8 +49,7 @@
       padding: 44px 0;
       border-top: 1px solid #ccd6ce;
     }
-    article,
-    .pair {
+    article {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 30px;
@@ -76,41 +75,6 @@
       display: block;
       font-size: 14px;
     }
-    figure {
-      margin: 0;
-      background: #10483e;
-      border-radius: 26px;
-      text-align: center;
-      color: white;
-      padding: 36px 20px;
-    }
-    figure b {
-      background: #d2ed96;
-      color: #103d32;
-      padding: 11px 18px;
-      border-radius: 12px;
-      display: inline-block;
-    }
-    figure span {
-      display: block;
-      border-left: 2px solid #89b9a1;
-      width: 1px;
-      height: 27px;
-      margin: auto;
-    }
-    figure div {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 0 auto 12px;
-      max-width: 300px;
-    }
-    i {
-      font: 600 14px system-ui;
-      border: 1px solid #7eb2a1;
-      border-radius: 7px;
-      padding: 9px;
-    }
     .btn {
       display: inline-block;
       background: #155546;
@@ -120,11 +84,6 @@
       text-decoration: none;
       font-weight: bold;
       margin: 8px 0 12px;
-    }
-    .pair div {
-      background: #e7efe5;
-      border-radius: 18px;
-      padding: 26px;
     }
     li {
       padding: 5px;
@@ -144,8 +103,7 @@
       border-top: 1px solid #ccd6ce;
     }
     @media (max-width: 740px) {
-      article,
-      .pair {
+      article {
         grid-template-columns: 1fr;
       }
       article {
@@ -155,12 +113,175 @@
         padding: 30px 0;
       }
     }
+    body {
+      max-width: 1300px;
+      color: #222039;
+      background: #fcfcff;
+    }
+    header b:before,
+    .btn {
+      background: #5942d9;
+    }
+    a {
+      color: #4931bc;
+    }
+    article {
+      grid-template-columns: 4fr 6fr;
+    }
+    h1 {
+      font-size: clamp(40px, 4.2vw, 61px);
+    }
+    .photo {
+      display: block;
+      position: relative;
+      cursor: zoom-in;
+      box-shadow: 0 12px 32px #31236a16;
+      border: 1px solid #dedbf1;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .photo img {
+      width: 100%;
+      display: block;
+    }
+    .photo span {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      color: white;
+      background: #211a51e8;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+    .step {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 36% 1fr;
+      gap: 4%;
+      padding: 38px 0;
+      border-bottom: 1px solid #dddced;
+    }
+    .step small {
+      color: #5642ca;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step h3 {
+      font-size: 26px;
+    }
+    .step p {
+      font-size: 16px;
+    }
+    .role,
+    .toc {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .role {
+      justify-content: space-between;
+      background: #ebe9fc;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .role h2 {
+      margin: 0;
+    }
+    .toc {
+      padding: 18px 0;
+      font-size: 15px;
+    }
+    .toc a {
+      padding: 5px 12px;
+      background: #f1f0fa;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .toc a:hover {
+      background: #ded8ff;
+    }
+    dialog {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      max-width: 97vw;
+      max-height: 95vh;
+    }
+    dialog img {
+      display: block;
+      max-width: 96vw;
+      max-height: 85vh;
+    }
+    dialog::backdrop {
+      background: #100d26df;
+    }
+    dialog button {
+      display: block;
+      margin: 0 0 10px auto;
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    dialog img {
+      cursor: zoom-in;
+    }
+    dialog img.large {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
+    dialog[open] button {
+      position: sticky;
+      top: 0;
+      right: 0;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    summary {
+      padding: 5px 0;
+    }
+    section {
+      border-color: #dddced;
+    }
+    @media (max-width: 800px) {
+      .step,
+      article {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .step {
+        padding: 25px 0;
+      }
+      nav {
+        gap: 13px;
+        font-size: 14px;
+      }
+      .role h2 {
+        font-size: 26px;
+      }
+    }
+    @media print {
+      .step {
+        break-inside: avoid;
+      }
+      .photo span,
+      .toc,
+      nav {
+        display: none;
+      }
+    }
   </style>
   <header>
     <b>Giao việc nhanh</b>
     <nav>
-      <a href="#cai">Cài đặt</a><a href="#dung">Sử dụng</a
-      ><a href="#loi">Trợ giúp</a>
+      <a href="#cai">Cài đặt</a><a href="#quan-ly">Quản lý</a
+      ><a href="#nhan-vien">Nhân viên</a><a href="#loi">Trợ giúp</a>
     </nav>
   </header>
   <main>
@@ -179,68 +300,342 @@
         >
         <small id="status">Đang thử nghiệm · Chưa có bộ cài công khai.</small>
       </div>
-      <figure aria-label="Sơ đồ kết nối nhóm">
-        <b>01 · Máy quản lý</b><span></span>LAN hoặc Wi-Fi chung<span></span>
-        <div>
-          <i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i
-          ><i>09</i><i>10</i>
-        </div>
-        9 máy nhân viên
-      </figure>
+      <a class="photo" href="images/board.png"
+        ><img
+          fetchpriority="high"
+          src="images/board.png"
+          alt="Tổng quan công việc của quản lý"
+        /><span>↗ Phóng to</span></a
+      >
     </article>
     <section id="cai">
-      <h2>Cài đặt cho 10 máy</h2>
+      <h2>Chuẩn bị trước khi cài</h2>
       <p>
-        Chuẩn bị Windows x64 và
-        <a href="https://developer.microsoft.com/microsoft-edge/webview2/"
-          >Microsoft Edge WebView2 Runtime</a
-        >
-        trên từng máy. Khi có bản thử, chỉ dùng dữ liệu minh họa.
+        Kết nối 10 máy Windows x64 vào cùng mạng LAN hoặc Wi-Fi cho phép các máy
+        liên lạc với nhau. Chọn một máy quản lý để lưu dữ liệu chung. Chín máy
+        còn lại là máy trạm.
       </p>
       <ol>
         <li>
-          <b>Cài cùng một phiên bản.</b> Tải tệp Setup.exe trong Releases, đối
-          chiếu SHA256SUMS.txt rồi chạy trên từng máy. Có thể chuyển bộ cài vào
-          LAN bằng thiết bị được đơn vị cho phép.
+          Kiểm tra
+          <a href="https://developer.microsoft.com/microsoft-edge/webview2/"
+            >Microsoft Edge WebView2 Runtime</a
+          >
+          trên từng máy.
         </li>
         <li>
-          <b>Trên máy quản lý</b>, chọn Máy chủ, chọn IPv4 nội bộ, ví dụ
-          192.168.1.10. Tránh chọn 127.0.0.1 vì địa chỉ này chỉ dùng trên một
-          máy. Tạo tài khoản quản lý, chọn Tiếp tục rồi đăng nhập.
+          Khi có bản phát hành, tải <b>GiaoViecNhanh-Setup.exe</b> và
+          SHA256SUMS.txt. Đối chiếu mã SHA256 trước khi chạy bộ cài. Có thể
+          chuyển cùng một bộ cài vào mạng nội bộ bằng thiết bị được đơn vị cho
+          phép.
         </li>
         <li>
-          <b>Tạo 9 tài khoản</b> trong Nhân sự. Cấp riêng thông tin đăng nhập
-          cho từng người. Mở Hệ thống → Ghép máy trạm → Sao chép mã ghép. Chuyển
-          mã và IP qua kênh nội bộ tin cậy.
-        </li>
-        <li>
-          <b>Trên mỗi máy nhân viên</b>, chọn Máy trạm, nhập IP máy quản lý và
-          dán mã ghép. Chọn Tiếp tục và đăng nhập bằng tài khoản được cấp.
-        </li>
-        <li>
-          <b>Thử giao một việc</b> cho một người. Kiểm tra người đó nhận được
-          việc và tám người còn lại không thấy việc này. Giữ máy quản lý chạy và
-          tránh để máy ngủ.
+          Chạy bộ cài trên từng máy. Khi ứng dụng mở màn hình
+          <b>Kết nối nội bộ</b>, thiết lập máy quản lý trước.
         </li>
       </ol>
     </section>
     <section id="dung">
-      <h2>Một vòng giao và duyệt việc</h2>
-      <div class="pair">
+      <h2>Chọn vai trò của bạn</h2>
+      <p>
+        Ảnh chụp ứng dụng v0.3.0-beta.1 trên macOS với dữ liệu mẫu. Cửa sổ và
+        hộp chọn tệp trên Windows có thể khác.
+      </p>
+      <div class="role" id="quan-ly">
+        <h2>Quản lý</h2>
+        <a href="#nhan-vien">Xem hướng dẫn nhân viên →</a>
+      </div>
+      <div class="toc">
+        <a href="#host">1. Khởi tạo máy chủ</a
+        ><a href="#system">2. Đặt tên và logo đơn vị</a
+        ><a href="#staff">3. Tạo tài khoản nhân viên</a
+        ><a href="#pair">4. Gửi thông tin ghép máy</a
+        ><a href="#assign">5. Giao nhiệm vụ đầu tiên</a
+        ><a href="#approve">6. Đọc báo cáo và phản hồi</a
+        ><a href="#done">7. Kiểm tra kết quả</a>
+      </div>
+      <div class="step" id="host">
         <div>
-          <h3>Người quản lý</h3>
-          Vào Hệ thống để lưu tên và logo đơn vị. Trong Nhiệm vụ, chọn Giao
-          việc, nhập nội dung, người nhận và hạn. Khi việc chuyển sang Chờ
-          duyệt, đọc báo cáo rồi duyệt hoặc nêu lý do cần làm lại.
+          <small>Quản lý · Bước 1/7</small>
+          <h3>Khởi tạo máy chủ</h3>
+          <p>
+            Chỉ làm trên <b>một máy</b>. Chọn <b>Máy chủ</b>, chọn IPv4 nội bộ
+            của máy này. Trong ảnh là 192.168.1.10, địa chỉ của anh chị có thể
+            khác. Tránh 127.0.0.1 vì máy khác không kết nối được.
+          </p>
+          <p>
+            Tạo tên đăng nhập và mật khẩu quản lý, bấm <b>Tiếp tục</b> rồi đăng
+            nhập. Giữ máy này chạy trong giờ làm việc.
+          </p>
+          <a href="#quan-ly">↑ Các bước</a>
         </div>
+        <a class="photo" href="images/host.png"
+          ><img
+            loading="lazy"
+            src="images/host.png"
+            alt="Khởi tạo máy chủ"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="system">
         <div>
-          <h3>Nhân viên</h3>
-          Mở Việc hôm nay để xem hạn gần nhất. Trong Nhiệm vụ, chuyển việc từ
-          Mới giao sang Đang làm, cập nhật tiến độ, ghi kết quả rồi gửi duyệt.
-          Nếu được yêu cầu làm lại, bổ sung kết quả và gửi lại.
+          <small>Quản lý · Bước 2/7</small>
+          <h3>Đặt tên và logo đơn vị</h3>
+          <p>
+            Vào <b>Hệ thống → Thông tin đơn vị</b>. Nhập tên nhóm, chọn logo PNG
+            tối đa 512 × 512 pixel và 64 KB. Bấm <b>Lưu đơn vị</b>.
+          </p>
+          <p>
+            Kiểm tra tên ở góc trên bên trái. Các máy trạm sẽ cập nhật sau khi
+            kết nối.
+          </p>
+          <a href="#quan-ly">↑ Các bước</a>
         </div>
+        <a class="photo" href="images/system.png"
+          ><img
+            loading="lazy"
+            src="images/system.png"
+            alt="Đặt tên và logo đơn vị"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="staff">
+        <div>
+          <small>Quản lý · Bước 3/7</small>
+          <h3>Tạo tài khoản nhân viên</h3>
+          <p>
+            Mở <b>Nhân sự → + Thêm nhân viên</b>. Điền họ tên, tên đăng nhập
+            không dấu, đơn vị và mật khẩu. Bấm <b>Thêm người</b>.
+          </p>
+          <p>
+            Lặp lại cho 9 người. Gửi riêng thông tin đăng nhập cho từng người.
+            Không chia sẻ tài khoản quản lý.
+          </p>
+          <a href="#quan-ly">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/staff.png"
+          ><img
+            loading="lazy"
+            src="images/staff.png"
+            alt="Tạo tài khoản nhân viên"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="pair">
+        <div>
+          <small>Quản lý · Bước 4/7</small>
+          <h3>Gửi thông tin ghép máy</h3>
+          <p>
+            Trong <b>Hệ thống</b>, mở <b>Ghép máy trạm</b> và bấm
+            <b>Sao chép mã ghép</b>. Chuyển IP hiện ở dòng tiêu đề cùng toàn bộ
+            mã qua kênh nội bộ tin cậy.
+          </p>
+          <p>
+            Nhờ nhân viên làm theo <a href="#nhan-vien">hướng dẫn máy trạm</a>.
+            Mã ghép dùng để xác nhận máy chủ, mật khẩu dùng để đăng nhập.
+          </p>
+          <a href="#quan-ly">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/pair.png"
+          ><img
+            loading="lazy"
+            src="images/pair.png"
+            alt="Gửi thông tin ghép máy"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="assign">
+        <div>
+          <small>Quản lý · Bước 5/7</small>
+          <h3>Giao nhiệm vụ đầu tiên</h3>
+          <p>
+            Trong <b>Nhiệm vụ → Danh sách</b>, nhập tên việc, chọn người nhận,
+            ngày và giờ hạn. Giữ <b>Không lặp</b> cho việc một lần, rồi bấm
+            <b>Giao việc</b>.
+          </p>
+          <p>
+            Kiểm tra thẻ <b>Mới giao</b>. Thử với một nhân viên trước và nhờ
+            người đó xác nhận đã thấy việc.
+          </p>
+          <a href="#quan-ly">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/assign.png"
+          ><img
+            loading="lazy"
+            src="images/assign.png"
+            alt="Giao nhiệm vụ đầu tiên"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="approve">
+        <div>
+          <small>Quản lý · Bước 6/7</small>
+          <h3>Đọc báo cáo và phản hồi</h3>
+          <p>
+            Chọn <b>Chờ duyệt</b> hoặc tìm tên việc trong <b>Nhiệm vụ</b>. Đọc
+            báo cáo và xem tệp đính kèm nếu có.
+          </p>
+          <p>
+            Nếu đạt, bấm <b>Phê duyệt</b>. Nếu cần sửa, nhập lý do cụ thể rồi
+            bấm <b>Làm lại</b>. Việc sẽ trở về <b>Đang làm</b>.
+          </p>
+          <a href="#quan-ly">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/approve.png"
+          ><img
+            loading="lazy"
+            src="images/approve.png"
+            alt="Đọc báo cáo và phản hồi"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="done">
+        <div>
+          <small>Quản lý · Bước 7/7</small>
+          <h3>Kiểm tra kết quả</h3>
+          <p>
+            Tìm lại việc đã duyệt. Thẻ cần hiển thị <b>Đã duyệt</b> và tiến độ
+            100%. Mở <b>Lịch sử</b> để kiểm tra các lần cập nhật.
+          </p>
+          <p>
+            Cuối buổi, vào <b>Hệ thống → Sao lưu</b> trên máy chủ. Cất tệp .db ở
+            nơi được bảo vệ vì bản sao chưa mã hóa.
+          </p>
+          <a href="#quan-ly">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/done.png"
+          ><img
+            loading="lazy"
+            src="images/done.png"
+            alt="Kiểm tra kết quả"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="role" id="nhan-vien">
+        <h2>Nhân viên</h2>
+        <a href="#quan-ly">Xem hướng dẫn quản lý →</a>
+      </div>
+      <div class="toc">
+        <a href="#client">1. Kết nối máy trạm</a
+        ><a href="#login">2. Đăng nhập tài khoản cá nhân</a
+        ><a href="#accept">3. Xác nhận đã nhận việc</a
+        ><a href="#report">4. Lưu tiến độ hoặc gửi duyệt</a
+        ><a href="#sent">5. Theo dõi phản hồi</a>
+      </div>
+      <div class="step" id="client">
+        <div>
+          <small>Nhân viên · Bước 1/5</small>
+          <h3>Kết nối máy trạm</h3>
+          <p>
+            Chọn <b>Máy trạm</b>. Nhập IP máy chủ do quản lý cung cấp, dán toàn
+            bộ mã ghép vào ô bên dưới và bấm <b>Tiếp tục</b>.
+          </p>
+          <p>
+            Nếu chưa có IP hoặc mã, nhờ quản lý mở
+            <a href="#pair">Ghép máy trạm</a>. Đừng chọn Máy chủ trên máy nhân
+            viên.
+          </p>
+          <a href="#nhan-vien">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/client.png"
+          ><img
+            loading="lazy"
+            src="images/client.png"
+            alt="Kết nối máy trạm"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="login">
+        <div>
+          <small>Nhân viên · Bước 2/5</small>
+          <h3>Đăng nhập tài khoản cá nhân</h3>
+          <p>
+            Nhập tên đăng nhập và mật khẩu riêng được cấp, rồi chọn
+            <b>Đăng nhập</b>. Tên trong hình chỉ là ví dụ.
+          </p>
+          <p>
+            Mở <b>Việc hôm nay</b> để xem hạn gần. Để xem cả những việc chưa đến
+            hạn, chọn <b>Nhiệm vụ</b>.
+          </p>
+          <a href="#nhan-vien">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/login.png"
+          ><img
+            loading="lazy"
+            src="images/login.png"
+            alt="Đăng nhập tài khoản cá nhân"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="accept">
+        <div>
+          <small>Nhân viên · Bước 3/5</small>
+          <h3>Xác nhận đã nhận việc</h3>
+          <p>
+            Trong <b>Nhiệm vụ → Danh sách</b>, tìm thẻ <b>Mới giao</b>. Kiểm tra
+            tên việc, giờ hạn và tài liệu kèm theo. Bấm <b>Đã rõ</b>.
+          </p>
+          <p>
+            Khi thẻ chuyển sang <b>Đang làm</b>, bạn có thể ghi kết quả và cập
+            nhật tiến độ.
+          </p>
+          <a href="#nhan-vien">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/accept.png"
+          ><img
+            loading="lazy"
+            src="images/accept.png"
+            alt="Xác nhận đã nhận việc"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="report">
+        <div>
+          <small>Nhân viên · Bước 4/5</small>
+          <h3>Lưu tiến độ hoặc gửi duyệt</h3>
+          <p>
+            Nhập <b>Kết quả thực hiện</b> và phần trăm đã làm. Ví dụ, công việc
+            đạt 80% thì bấm <b>Lưu</b> để tiếp tục sau.
+          </p>
+          <p>
+            Khi hoàn tất, cập nhật nội dung báo cáo, đính kèm một PDF tối đa 2
+            MB nếu cần và bấm <b>Gửi duyệt</b>. Ứng dụng sẽ đặt tiến độ thành
+            100%.
+          </p>
+          <a href="#nhan-vien">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/report.png"
+          ><img
+            loading="lazy"
+            src="images/report.png"
+            alt="Lưu tiến độ hoặc gửi duyệt"
+          /><span>↗ Phóng to</span></a
+        >
+      </div>
+      <div class="step" id="sent">
+        <div>
+          <small>Nhân viên · Bước 5/5</small>
+          <h3>Theo dõi phản hồi</h3>
+          <p>
+            Trạng thái <b>Chờ duyệt</b> xác nhận đã gửi báo cáo. Chỉ khi quản lý
+            chấp thuận, thẻ mới chuyển sang <b>Đã duyệt</b>.
+          </p>
+          <p>
+            Nếu việc trở về <b>Đang làm</b>, mở <b>Lịch sử</b> để xem lý do. Sửa
+            kết quả và bấm <b>Gửi duyệt</b> lần nữa.
+          </p>
+          <a href="#nhan-vien">↑ Các bước</a>
+        </div>
+        <a class="photo" href="images/sent.png"
+          ><img
+            loading="lazy"
+            src="images/sent.png"
+            alt="Theo dõi phản hồi"
+          /><span>↗ Phóng to</span></a
+        >
       </div>
     </section>
+    <dialog><button autofocus>Đóng ×</button><img alt="" /></dialog>
     <section id="loi">
       <h2>Khi cần hỗ trợ</h2>
       <details open>
@@ -279,27 +674,47 @@
     >
   </footer>
   <script>
-    fetch("https://api.github.com/repos/MarcusTr98/giao-viec-nhanh/releases")
-      .then((r) => r.json())
-      .then((list) => {
-        const release = list.find(
-          (r) =>
-            !r.draft &&
-            r.assets.some((a) => a.name === "GiaoViecNhanh-Setup.exe"),
+    const popup = document.querySelector("dialog"),
+      full = popup.querySelector("img");
+    document.querySelectorAll(".photo").forEach(
+      (link) =>
+        (link.onclick = (e) => {
+          if (!popup.showModal || e.ctrlKey || e.metaKey) return;
+          e.preventDefault();
+          full.src = link.querySelector("img").src;
+          full.alt = link.querySelector("img").alt;
+          full.className = "";
+          popup.showModal();
+          popup.scrollTo(0, 0);
+        }),
+    );
+    popup.querySelector("button").onclick = () => popup.close();
+    popup.onclick = (e) => {
+      if (e.target === popup) popup.close();
+    };
+    full.onclick = () => full.classList.toggle("large");
+    if (location.protocol !== "file:")
+      fetch("https://api.github.com/repos/MarcusTr98/giao-viec-nhanh/releases")
+        .then((r) => r.json())
+        .then((list) => {
+          const release = list.find(
+            (r) =>
+              !r.draft &&
+              r.assets.some((a) => a.name === "GiaoViecNhanh-Setup.exe"),
+          );
+          if (!release) return;
+          const link = document.querySelector("#download");
+          link.href = release.assets.find(
+            (a) => a.name === "GiaoViecNhanh-Setup.exe",
+          ).browser_download_url;
+          link.textContent = "Tải cho Windows x64 ↓";
+          document.querySelector("#status").textContent =
+            release.tag_name + (release.prerelease ? " · Bản thử nghiệm" : "");
+        })
+        .catch(
+          () =>
+            (document.querySelector("#status").textContent =
+              "Xem danh sách bản phát hành trên GitHub."),
         );
-        if (!release) return;
-        const link = document.querySelector("#download");
-        link.href = release.assets.find(
-          (a) => a.name === "GiaoViecNhanh-Setup.exe",
-        ).browser_download_url;
-        link.textContent = "Tải cho Windows x64 ↓";
-        document.querySelector("#status").textContent =
-          release.tag_name + (release.prerelease ? " · Bản thử nghiệm" : "");
-      })
-      .catch(
-        () =>
-          (document.querySelector("#status").textContent =
-            "Xem danh sách bản phát hành trên GitHub."),
-      );
   </script>
 </html>
