@@ -14,8 +14,8 @@
       max-width: 1140px;
       padding: 0 5%;
       font: 17px/1.6 system-ui;
-      color: #163f37;
-      background: #faf9f3;
+      color: #242329;
+      background: #fff;
     }
     header,
     nav,
@@ -36,7 +36,7 @@
     }
     header b:before {
       content: "✓";
-      background: #174e41;
+      background: #b42334;
       color: white;
       padding: 5px 9px;
       border-radius: 10px;
@@ -47,7 +47,7 @@
     }
     section {
       padding: 44px 0;
-      border-top: 1px solid #ccd6ce;
+      border-top: 1px solid #e9e5e5;
     }
     article {
       display: grid;
@@ -77,7 +77,7 @@
     }
     .btn {
       display: inline-block;
-      background: #155546;
+      background: #b42334;
       color: white;
       padding: 13px 20px;
       border-radius: 12px;
@@ -100,7 +100,7 @@
     }
     footer {
       font-size: 14px;
-      border-top: 1px solid #ccd6ce;
+      border-top: 1px solid #e9e5e5;
     }
     @media (max-width: 740px) {
       article {
@@ -115,15 +115,15 @@
     }
     body {
       max-width: 1300px;
-      color: #222039;
-      background: #fcfcff;
+      color: #242329;
+      background: #fff;
     }
     header b:before,
     .btn {
-      background: #5942d9;
+      background: #b42334;
     }
     a {
-      color: #4931bc;
+      color: #b42334;
     }
     article {
       grid-template-columns: 4fr 6fr;
@@ -135,8 +135,8 @@
       display: block;
       position: relative;
       cursor: zoom-in;
-      box-shadow: 0 12px 32px #31236a16;
-      border: 1px solid #dedbf1;
+      box-shadow: 0 12px 32px #40262914;
+      border: 1px solid #e9e5e5;
       border-radius: 14px;
       overflow: hidden;
     }
@@ -149,7 +149,7 @@
       right: 5px;
       bottom: 5px;
       color: white;
-      background: #211a51e8;
+      background: #302627dd;
       border-radius: 6px;
       padding: 3px 8px;
       font-size: 12px;
@@ -160,10 +160,10 @@
       grid-template-columns: 36% 1fr;
       gap: 4%;
       padding: 38px 0;
-      border-bottom: 1px solid #dddced;
+      border-bottom: 1px solid #e9e5e5;
     }
     .step small {
-      color: #5642ca;
+      color: #b42334;
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -182,9 +182,7 @@
     }
     .role {
       justify-content: space-between;
-      background: #ebe9fc;
-      border-radius: 14px;
-      padding: 20px;
+      padding: 16px 0 0;
       margin-top: 22px;
     }
     .role h2 {
@@ -196,12 +194,12 @@
     }
     .toc a {
       padding: 5px 12px;
-      background: #f1f0fa;
+      background: #f7f5f5;
       border-radius: 8px;
       text-decoration: none;
     }
     .toc a:hover {
-      background: #ded8ff;
+      background: #fcecee;
     }
     dialog {
       padding: 0;
@@ -216,7 +214,7 @@
       max-height: 85vh;
     }
     dialog::backdrop {
-      background: #100d26df;
+      background: #302627dd;
     }
     dialog button {
       display: block;
@@ -247,7 +245,7 @@
       padding: 5px 0;
     }
     section {
-      border-color: #dddced;
+      border-color: #e9e5e5;
     }
     @media (max-width: 800px) {
       .step,
@@ -276,22 +274,109 @@
         display: none;
       }
     }
+    body {
+      max-width: 1290px;
+      font:
+        16px/1.6 "Segoe UI",
+        system-ui,
+        sans-serif;
+    }
+    header {
+      border-bottom: 1px solid #e9e5e5;
+      padding: 20px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 23px;
+      letter-spacing: -1px;
+      color: #242329;
+      font-weight: 800;
+      gap: 5px;
+    }
+    .logo svg {
+      margin-right: 5px;
+    }
+    .logo span {
+      color: #b42334;
+    }
+    a {
+      text-decoration: none;
+      font-weight: 650;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    nav a {
+      font-size: 14px;
+      color: #58565e;
+    }
+    .btn {
+      color: white;
+    }
+    #ip {
+      padding: 24px 0;
+      max-width: 78ch;
+      scroll-margin-top: 16px;
+    }
+    #ip h3 {
+      font-size: 24px;
+    }
+    #ip ol {
+      margin-bottom: 0;
+    }
+    #ip li {
+      padding: 3px;
+    }
+    #ip summary {
+      color: #242329;
+    }
+    #ip details {
+      padding: 6px 0;
+    }
+    @media (max-width: 600px) {
+      .logo {
+        font-size: 19px;
+      }
+      nav {
+        gap: 12px;
+      }
+      .logo svg {
+        width: 27px;
+      }
+      h1 {
+        font-size: 36px;
+      }
+    }
   </style>
   <header>
-    <b>Giao việc nhanh</b>
+    <a class="logo" href="https://marcustr98.github.io/giao-viec-nhanh/"
+      ><svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="10" fill="#b42334" />
+        <path
+          d="m9 18 6 6 12-13"
+          stroke="white"
+          stroke-width="3.6"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        /></svg
+      >Giao việc <span>nhanh</span></a
+    >
     <nav>
       <a href="https://marcustr98.github.io/giao-viec-nhanh/">Trang chủ</a>
-      <a href="#cai">Cài đặt</a><a href="#quan-ly">Quản lý</a
+      <a href="#ip">Tìm IP</a><a href="#quan-ly">Quản lý</a
       ><a href="#nhan-vien">Nhân viên</a><a href="#loi">Trợ giúp</a>
     </nav>
   </header>
   <main>
     <article>
       <div>
-        <h1>Giao việc cho cả nhóm qua Wi-Fi.</h1>
+        <h1>Cài đặt và sử dụng</h1>
         <p>
-          Một máy quản lý, chín máy nhân viên. Cả nhóm cùng theo dõi tiến độ
-          trên mạng nội bộ, kể cả khi mất Internet.
+          <a href="#quan-ly">Tôi là quản lý →</a>　<a href="#nhan-vien"
+            >Tôi là nhân viên →</a
+          >
         </p>
         <a
           class="btn"
@@ -310,28 +395,19 @@
       >
     </article>
     <section id="cai">
-      <h2>Chuẩn bị trước khi cài</h2>
-      <p>
-        Kết nối 10 máy Windows x64 vào cùng mạng LAN hoặc Wi-Fi cho phép các máy
-        liên lạc với nhau. Chọn một máy quản lý để lưu dữ liệu chung. Chín máy
-        còn lại là máy trạm.
-      </p>
+      <h2>Cài cùng một bản trên tất cả các máy</h2>
       <ol>
+        <li>Kết nối các máy vào cùng Wi-Fi hoặc mạng dây của cơ quan.</li>
         <li>
-          Kiểm tra
+          Mở thư mục <b>Tải xuống</b>, nhấp đúp vào
+          <b>GiaoViecNhanh-Setup.exe</b>. Nếu máy báo thiếu
           <a href="https://developer.microsoft.com/microsoft-edge/webview2/"
-            >Microsoft Edge WebView2 Runtime</a
-          >
-          trên từng máy.
+            >WebView2</a
+          >, nhờ bộ phận kỹ thuật cài giúp.
         </li>
         <li>
-          Tải <b>GiaoViecNhanh-Setup.exe</b> và SHA256SUMS.txt. Đối chiếu mã
-          SHA256 trước khi chạy bộ cài. Có thể chuyển cùng một bộ cài vào mạng
-          nội bộ bằng thiết bị được đơn vị cho phép.
-        </li>
-        <li>
-          Chạy bộ cài trên từng máy. Khi ứng dụng mở màn hình
-          <b>Kết nối nội bộ</b>, thiết lập máy quản lý trước.
+          Khi thấy <b>Kết nối nội bộ</b>, thiết lập máy quản lý trước. Nhân viên
+          chờ nhận IP, mã ghép và tài khoản.
         </li>
       </ol>
     </section>
@@ -354,14 +430,49 @@
         ><a href="#approve">6. Đọc báo cáo và phản hồi</a
         ><a href="#done">7. Kiểm tra kết quả</a>
       </div>
+      <aside id="ip">
+        <h3>Cách tìm địa chỉ IP máy quản lý</h3>
+        <p>
+          IP là dãy số giúp máy nhân viên tìm đúng máy quản lý. Chỉ cần xem trên
+          <b>máy quản lý</b>.
+        </p>
+        <ol>
+          <li>
+            Trên bàn phím, giữ phím <b>Windows</b> (hình cửa sổ) rồi nhấn
+            <b>I</b> để mở Cài đặt.
+          </li>
+          <li>
+            Chọn <b>Mạng &amp; Internet</b>. Dùng Wi-Fi thì chọn
+            <b>Wi-Fi</b> rồi bấm tên mạng đang kết nối. Dùng dây mạng thì chọn
+            <b>Ethernet</b> rồi chọn mạng đang dùng.
+          </li>
+          <li>
+            Tìm dòng <b>Địa chỉ IPv4</b> (IPv4 address). Ghi lại cả bốn nhóm số
+            và dấu chấm. Ví dụ <b>192.168.1.10</b> chỉ để minh họa, hãy dùng số
+            trên máy mình.
+          </li>
+          <li>
+            Quay lại Giao việc nhanh, chọn <b>Máy chủ</b> rồi chọn đúng dãy số
+            vừa ghi. Bỏ qua <b>127.0.0.1</b>.
+          </li>
+        </ol>
+        <details>
+          <summary>Đã cài xong và muốn xem lại IP?</summary>
+          Mở <b>Hệ thống</b>, kéo xuống dòng <b>Ghép máy trạm</b>. Dãy số bên
+          cạnh là IP đã chọn. Bấm vào dòng đó rồi chọn <b>Sao chép mã ghép</b>.
+          Gửi cả IP và mã cho nhân viên qua kênh nội bộ.
+          <a href="#pair">Xem ảnh minh họa →</a>
+        </details>
+        <a href="#host">Tiếp tục trên máy quản lý ↓</a> ·
+        <a href="#client">Nhập IP trên máy nhân viên ↓</a>
+      </aside>
       <div class="step" id="host">
         <div>
           <small>Quản lý · Bước 1/7</small>
           <h3>Khởi tạo máy chủ</h3>
           <p>
-            Chỉ làm trên <b>một máy</b>. Chọn <b>Máy chủ</b>, chọn IPv4 nội bộ
-            của máy này. Trong ảnh là 192.168.1.10, địa chỉ của anh chị có thể
-            khác. Tránh 127.0.0.1 vì máy khác không kết nối được.
+            Chọn <b>Máy chủ</b> trên đúng một máy. Chọn
+            <a href="#ip">địa chỉ IP vừa tìm</a> trong danh sách.
           </p>
           <p>
             Tạo tên đăng nhập và mật khẩu quản lý, bấm <b>Tiếp tục</b> rồi đăng
