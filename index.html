@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Giao việc nhanh · Cài đặt cho nhóm 10 người</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1140px;
+      padding: 0 5%;
+      font: 17px/1.6 system-ui;
+      color: #163f37;
+      background: #faf9f3;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      padding: 26px 0;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    header b:before {
+      content: "✓";
+      background: #174e41;
+      color: white;
+      padding: 5px 9px;
+      border-radius: 10px;
+      margin-right: 9px;
+    }
+    nav {
+      font-size: 15px;
+    }
+    section {
+      padding: 44px 0;
+      border-top: 1px solid #ccd6ce;
+    }
+    article,
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    article {
+      align-items: center;
+      padding: 55px 0;
+    }
+    h1,
+    h2,
+    h3 {
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      margin: 0 0 18px;
+    }
+    h1 {
+      font-size: clamp(42px, 5vw, 68px);
+    }
+    h2 {
+      font-size: 32px;
+    }
+    small {
+      display: block;
+      font-size: 14px;
+    }
+    figure {
+      margin: 0;
+      background: #10483e;
+      border-radius: 26px;
+      text-align: center;
+      color: white;
+      padding: 36px 20px;
+    }
+    figure b {
+      background: #d2ed96;
+      color: #103d32;
+      padding: 11px 18px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    figure span {
+      display: block;
+      border-left: 2px solid #89b9a1;
+      width: 1px;
+      height: 27px;
+      margin: auto;
+    }
+    figure div {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 0 auto 12px;
+      max-width: 300px;
+    }
+    i {
+      font: 600 14px system-ui;
+      border: 1px solid #7eb2a1;
+      border-radius: 7px;
+      padding: 9px;
+    }
+    .btn {
+      display: inline-block;
+      background: #155546;
+      color: white;
+      padding: 13px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 8px 0 12px;
+    }
+    .pair div {
+      background: #e7efe5;
+      border-radius: 18px;
+      padding: 26px;
+    }
+    li {
+      padding: 5px;
+    }
+    ol {
+      padding-left: 24px;
+    }
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+    details {
+      padding: 14px 0;
+    }
+    footer {
+      font-size: 14px;
+      border-top: 1px solid #ccd6ce;
+    }
+    @media (max-width: 740px) {
+      article,
+      .pair {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 25px 0;
+      }
+      section {
+        padding: 30px 0;
+      }
+    }
+  </style>
+  <header>
+    <b>Giao việc nhanh</b>
+    <nav>
+      <a href="#cai">Cài đặt</a><a href="#dung">Sử dụng</a
+      ><a href="#loi">Trợ giúp</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <div>
+        <h1>Giao việc cho cả nhóm qua Wi-Fi.</h1>
+        <p>
+          Một máy quản lý, chín máy nhân viên. Cả nhóm cùng theo dõi tiến độ
+          trên mạng nội bộ, kể cả khi mất Internet.
+        </p>
+        <a
+          class="btn"
+          id="download"
+          href="https://github.com/MarcusTr98/giao-viec-nhanh/releases"
+          >Xem bản tải Windows x64 ↓</a
+        >
+        <small id="status">Đang thử nghiệm · Chưa có bộ cài công khai.</small>
+      </div>
+      <figure aria-label="Sơ đồ kết nối nhóm">
+        <b>01 · Máy quản lý</b><span></span>LAN hoặc Wi-Fi chung<span></span>
+        <div>
+          <i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i
+          ><i>09</i><i>10</i>
+        </div>
+        9 máy nhân viên
+      </figure>
+    </article>
+    <section id="cai">
+      <h2>Cài đặt cho 10 máy</h2>
+      <p>
+        Chuẩn bị Windows x64 và
+        <a href="https://developer.microsoft.com/microsoft-edge/webview2/"
+          >Microsoft Edge WebView2 Runtime</a
+        >
+        trên từng máy. Khi có bản thử, chỉ dùng dữ liệu minh họa.
+      </p>
+      <ol>
+        <li>
+          <b>Cài cùng một phiên bản.</b> Tải tệp Setup.exe trong Releases, đối
+          chiếu SHA256SUMS.txt rồi chạy trên từng máy. Có thể chuyển bộ cài vào
+          LAN bằng thiết bị được đơn vị cho phép.
+        </li>
+        <li>
+          <b>Trên máy quản lý</b>, chọn Máy chủ, chọn IPv4 nội bộ, ví dụ
+          192.168.1.10. Tránh chọn 127.0.0.1 vì địa chỉ này chỉ dùng trên một
+          máy. Tạo tài khoản quản lý, chọn Tiếp tục rồi đăng nhập.
+        </li>
+        <li>
+          <b>Tạo 9 tài khoản</b> trong Nhân sự. Cấp riêng thông tin đăng nhập
+          cho từng người. Mở Hệ thống → Ghép máy trạm → Sao chép mã ghép. Chuyển
+          mã và IP qua kênh nội bộ tin cậy.
+        </li>
+        <li>
+          <b>Trên mỗi máy nhân viên</b>, chọn Máy trạm, nhập IP máy quản lý và
+          dán mã ghép. Chọn Tiếp tục và đăng nhập bằng tài khoản được cấp.
+        </li>
+        <li>
+          <b>Thử giao một việc</b> cho một người. Kiểm tra người đó nhận được
+          việc và tám người còn lại không thấy việc này. Giữ máy quản lý chạy và
+          tránh để máy ngủ.
+        </li>
+      </ol>
+    </section>
+    <section id="dung">
+      <h2>Một vòng giao và duyệt việc</h2>
+      <div class="pair">
+        <div>
+          <h3>Người quản lý</h3>
+          Vào Hệ thống để lưu tên và logo đơn vị. Trong Nhiệm vụ, chọn Giao
+          việc, nhập nội dung, người nhận và hạn. Khi việc chuyển sang Chờ
+          duyệt, đọc báo cáo rồi duyệt hoặc nêu lý do cần làm lại.
+        </div>
+        <div>
+          <h3>Nhân viên</h3>
+          Mở Việc hôm nay để xem hạn gần nhất. Trong Nhiệm vụ, chuyển việc từ
+          Mới giao sang Đang làm, cập nhật tiến độ, ghi kết quả rồi gửi duyệt.
+          Nếu được yêu cầu làm lại, bổ sung kết quả và gửi lại.
+        </div>
+      </div>
+    </section>
+    <section id="loi">
+      <h2>Khi cần hỗ trợ</h2>
+      <details open>
+        <summary>Cùng Wi-Fi mà không kết nối được?</summary>
+        Kiểm tra máy quản lý còn chạy, IP hiện tại và mã ghép. Wi-Fi khách có
+        thể chặn liên lạc giữa các máy. Nhờ kỹ thuật kiểm tra TCP 18443 trong
+        mạng nội bộ. Không mở cổng ra Internet.
+      </details>
+      <details>
+        <summary>Máy quản lý đổi IP?</summary>
+        Chọn lại IP trên máy chủ. Trên máy trạm, chọn Đổi kết nối rồi nhập IP
+        mới và mã ghép do quản lý cung cấp.
+      </details>
+      <details>
+        <summary>Sao lưu và nâng cấp thế nào?</summary>
+        Trên máy chủ vào Hệ thống → Sao lưu. Bản sao .db chưa mã hóa, cần giữ
+        trên thiết bị được bảo vệ. Giữ riêng cấu hình và khóa định danh. Thử
+        phục hồi trên máy riêng trước khi nâng cấp. Thoát hẳn ứng dụng từ khay
+        hệ thống rồi cài cùng phiên bản trên cả nhóm.
+      </details>
+      <details>
+        <summary>Báo lỗi ở đâu?</summary>
+        Gửi
+        <a href="https://github.com/MarcusTr98/giao-viec-nhanh/issues"
+          >mô tả lỗi</a
+        >
+        kèm phiên bản Windows và bước tái hiện. Đây là nơi công khai. Không gửi
+        mật khẩu, mã ghép, IP, dữ liệu hoặc ảnh chụp nội bộ.
+      </details>
+    </section>
+  </main>
+  <footer>
+    Marcus Tran · Giao việc nhanh<a
+      href="https://github.com/MarcusTr98/giao-viec-nhanh/releases"
+      >Lịch sử phiên bản ↗</a
+    >
+  </footer>
+  <script>
+    fetch("https://api.github.com/repos/MarcusTr98/giao-viec-nhanh/releases")
+      .then((r) => r.json())
+      .then((list) => {
+        const release = list.find(
+          (r) =>
+            !r.draft &&
+            r.assets.some((a) => a.name === "GiaoViecNhanh-Setup.exe"),
+        );
+        if (!release) return;
+        const link = document.querySelector("#download");
+        link.href = release.assets.find(
+          (a) => a.name === "GiaoViecNhanh-Setup.exe",
+        ).browser_download_url;
+        link.textContent = "Tải cho Windows x64 ↓";
+        document.querySelector("#status").textContent =
+          release.tag_name + (release.prerelease ? " · Bản thử nghiệm" : "");
+      })
+      .catch(
+        () =>
+          (document.querySelector("#status").textContent =
+            "Xem danh sách bản phát hành trên GitHub."),
+      );
+  </script>
+</html>
