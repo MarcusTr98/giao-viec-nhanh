@@ -18,7 +18,7 @@ def collect():
         for release in releases:
             if not release["draft"]:
                 for asset in release["assets"]:
-                    if asset["name"] in {"GiaoViecNhanh-Setup.exe", "GiaoViecNhanh-V2.zip", "GiaoViecNhanh-V2-Windows.zip", "GiaoViecNhanh-V2-Mac.zip"} and asset["state"] == "uploaded":
+                    if asset["name"] in {"GiaoViecNhanh-V3.zip", "GiaoViecNhanh-V3-Mac.zip", "GiaoViecNhanh-V3-Windows.zip", "GiaoViecNhanh-Setup.exe", "GiaoViecNhanh-V2.zip", "GiaoViecNhanh-V2-Windows.zip", "GiaoViecNhanh-V2-Mac.zip"} and asset["state"] == "uploaded":
                         counts[str(asset["id"])] = asset["download_count"]
         if len(releases) < 100:
             break
