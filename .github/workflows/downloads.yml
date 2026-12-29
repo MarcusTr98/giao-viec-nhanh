@@ -20,18 +20,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Publish the existing V2 packages for download counting
+      - name: Verify published checksums
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd downloads
-          sha256sum -c SHA256SUMS.txt
-          if ! gh release view v2 >/dev/null 2>&1; then
-            gh release create v2 GiaoViecNhanh-V2{,-Mac,-Windows}.zip SHA256SUMS.txt \
-              --target "$GITHUB_SHA" --title "Giao việc nhanh V2" \
-              --notes "Windows x64 · Mac Apple Silicon · [Hướng dẫn sử dụng](https://marcustr98.github.io/giao-viec-nhanh/#guide). Sao lưu dữ liệu trước khi nâng cấp."
-          fi
+          version=$(jq -er .version version.json)
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" \
+            --jq '.assets[] | select(.name | endswith(".zip")) | (.digest | ltrimstr("sha256:")) + "  " + .name' > "$RUNNER_TEMP/release.txt"
+          diff -u <(sort downloads/SHA256SUMS.txt) <(sort "$RUNNER_TEMP/release.txt")
       - run: python3 stats.py
         env:
           GH_TOKEN: ${{ github.token }}
