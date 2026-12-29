@@ -1,0 +1,30 @@
+name: Verify V3 Windows installer
+on:
+  push:
+    branches: [verify/windows-v3]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          $exe = "$env:LOCALAPPDATA\Programs\QLCVLight\QLCV.exe"
+          foreach ($pass in 1,2) {
+            $p = Start-Process .\GiaoViecNhanh-Setup.exe -ArgumentList '/S' -PassThru
+            if (!$p.WaitForExit(90000) -or $p.ExitCode -ne 0) { throw 'setup failed' }
+            Start-Sleep 8
+            if ((Get-FileHash $exe).Hash -ne '3de44cefe9329e1d34b6b95617f1f95b08fc005b5a3b42aa3f4b8d270858570d') { throw 'unexpected executable' }
+            $app = Get-Process QLCV -ErrorAction Stop
+            $app | Select-Object ProcessName,Responding,MainWindowTitle
+            if (!$app.Responding) { throw 'not responding' }
+            Stop-Process -Id $app.Id -Force
+            Start-Sleep 2
+          }
+          Start-Process "$env:LOCALAPPDATA\Programs\QLCVLight\Uninstall.exe" -ArgumentList '/S' -Wait
+          if (Test-Path $exe) { throw 'uninstall failed' }
