@@ -385,6 +385,123 @@
           margin-bottom: 20px;
         }
       }
+
+      footer {
+        background: white;
+        color: #181735;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+      footer a {
+        color: var(--violet);
+        font-weight: 600;
+      }
+      footer .wrap {
+        display: block;
+      }
+      #contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 30px;
+        padding: 50px 0;
+      }
+      .profile,
+      .credits,
+      address div,
+      .download-heading,
+      .counts {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .profile {
+        margin-top: 19px;
+      }
+      .profile img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 50%;
+        padding: 4px;
+        outline: 2px solid #d1caff;
+        box-shadow: 0 10px 26px #32266018;
+      }
+      .profile h2 {
+        margin: 0 0 6px;
+        font-size: 35px;
+      }
+      address {
+        font-style: normal;
+        background: #f5f4ff;
+        border-radius: 18px;
+        padding: 8px 22px;
+        min-width: 0;
+      }
+      address div {
+        padding: 15px 0;
+        gap: 10px;
+      }
+      address div + div {
+        border-top: 1px solid #dfdcf8;
+      }
+      address span {
+        width: 100px;
+        font-size: 14px;
+        color: #565570;
+      }
+      address a {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .zalo {
+        margin-left: auto;
+        background: #fff;
+        padding: 5px 12px;
+        border-radius: 9px;
+        font-size: 14px;
+      }
+      .credits,
+      .download-heading {
+        justify-content: space-between;
+      }
+      .credits {
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: #565570;
+      }
+      .counts {
+        font-size: 14px;
+        color: #565570;
+        background: #f5f4ff;
+        border-radius: 12px;
+        padding: 7px 14px;
+        gap: 10px;
+      }
+      .counts b {
+        color: #5136c7;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 910px) {
+        #contact {
+          grid-template-columns: 1fr;
+        }
+        .profile img {
+          width: 76px;
+          height: 76px;
+        }
+        .profile h2 {
+          font-size: 27px;
+        }
+        address span {
+          width: 100%;
+        }
+        .credits {
+          gap: 6px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -440,7 +557,19 @@
         </div>
       </section>
       <section class="wrap block" id="download">
-        <div class="tag">Tải về · V2</div>
+        <div class="download-heading">
+          <div class="tag">Tải về · V2</div>
+          <div
+            class="counts"
+            hidden
+            id="counts"
+            style="display: none"
+            title="Lượt tải gói cài đặt qua GitHub Releases. Không tính lượt tải trực tiếp trên Pages trước khi chuyển sang Releases."
+          >
+            <span>↓ <b id="total"></b> lượt tải</span><span>·</span
+            ><span>V2 <b id="v2"></b></span>
+          </div>
+        </div>
         <h2>Chọn bộ cài cho máy của bạn</h2>
         <p id="cai">
           Bấm tải, giải nén tệp ZIP rồi làm theo hướng dẫn trên thẻ. Máy chủ và
@@ -461,7 +590,7 @@
             <a
               class="btn"
               download
-              href="downloads/GiaoViecNhanh-V2-Windows.zip"
+              href="https://github.com/MarcusTr98/giao-viec-nhanh/releases/download/v2/GiaoViecNhanh-V2-Windows.zip"
               >Tải Windows · 12,0 MB ↓</a
             >
           </article>
@@ -481,7 +610,10 @@
               Kéo <b>GiaoViec.app</b> vào Ứng dụng rồi mở. Dành cho chip dòng M.
               Bản ký cục bộ, chưa được Apple công chứng.
             </p>
-            <a class="btn" download href="downloads/GiaoViecNhanh-V2-Mac.zip"
+            <a
+              class="btn"
+              download
+              href="https://github.com/MarcusTr98/giao-viec-nhanh/releases/download/v2/GiaoViecNhanh-V2-Mac.zip"
               >Tải Mac · 10,9 MB ↓</a
             >
           </article>
@@ -502,7 +634,10 @@
               Gồm hai bản cài, hướng dẫn dùng ngoại tuyến và công cụ phục hồi.
               Phù hợp khi cần chuyển bộ cài vào mạng nội bộ.
             </p>
-            <a class="btn" download href="downloads/GiaoViecNhanh-V2.zip"
+            <a
+              class="btn"
+              download
+              href="https://github.com/MarcusTr98/giao-viec-nhanh/releases/download/v2/GiaoViecNhanh-V2.zip"
               >Tải trọn bộ · 28,4 MB ↓</a
             >
           </article>
@@ -608,16 +743,95 @@
         </details>
       </section>
     </main>
-    <footer id="contact">
+    <footer>
       <div class="wrap">
-        <strong>Giao việc nhanh V2 · Marcus Tran</strong
-        ><a href="https://zalo.me/84907640098">Zalo · 0907 640 098</a
-        ><a href="mailto:marcus.tran2202@gmail.com"
-          >marcus.tran2202@gmail.com</a
-        >
+        <section id="contact">
+          <div>
+            <div class="tag">LIÊN HỆ CÔNG VIỆC</div>
+            <div class="profile">
+              <img
+                src="https://marcustr98.github.io/USB-Sentry-Download/marcus-tran.jpg"
+                alt="Marcus Tran"
+                width="96"
+                height="96"
+                loading="lazy"
+              />
+              <div>
+                <h2>Marcus Tran</h2>
+                <p>Nhà phát triển Giao việc nhanh</p>
+              </div>
+            </div>
+          </div>
+          <address>
+            <div>
+              <span>SĐT / Zalo</span><a href="tel:+84907640098">0907.640.098</a
+              ><a
+                class="zalo"
+                href="https://zalo.me/84907640098"
+                target="_blank"
+                rel="noopener"
+                >Mở Zalo ↗</a
+              >
+            </div>
+            <div>
+              <span>Email</span
+              ><a href="mailto:marcus.tran2202@gmail.com"
+                >marcus.tran2202@gmail.com</a
+              >
+            </div>
+          </address>
+        </section>
+        <div class="credits">
+          Giao việc nhanh　 /　 Marcus Tran<a
+            href="https://github.com/MarcusTr98/giao-viec-nhanh/releases"
+            >Lịch sử phiên bản &amp; SHA-256 ↗</a
+          >
+        </div>
       </div>
     </footer>
     <script>
+      async function showCounts() {
+        const counts = document.getElementById("counts");
+        try {
+          const res = await fetch(
+            "https://api.github.com/repos/MarcusTr98/giao-viec-nhanh/releases?per_page=100",
+          );
+          if (!res.ok) throw Error();
+          const assets = (await res.json())
+            .flatMap((r) => r.assets)
+            .filter((a) => a.state === "uploaded");
+          const sum = (items) =>
+            items.reduce((n, a) => n + a.download_count, 0);
+          const v2 = sum(
+            assets.filter((a) =>
+              /^GiaoViecNhanh-V2(-Mac|-Windows)?\.zip$/.test(a.name),
+            ),
+          );
+          const total =
+            v2 +
+            sum(assets.filter((a) => a.name === "GiaoViecNhanh-Setup.exe"));
+          document.getElementById("total").textContent =
+            total.toLocaleString("vi-VN");
+          document.getElementById("v2").textContent =
+            v2.toLocaleString("vi-VN");
+        } catch {
+          try {
+            const res = await fetch("stats.json");
+            const snapshot = await res.json();
+            if (!Number.isSafeInteger(snapshot.total)) return;
+            counts.textContent =
+              "↓ " +
+              snapshot.total.toLocaleString("vi-VN") +
+              " lượt tải · " +
+              new Date(snapshot.updated).toLocaleDateString("vi-VN");
+          } catch {
+            return;
+          }
+        }
+        counts.hidden = false;
+        counts.style.display = "flex";
+      }
+      showCounts();
       const screenLink = document.querySelector(".screen"),
         image = screenLink.querySelector("img");
       for (const button of document.querySelectorAll("[data-view]"))
