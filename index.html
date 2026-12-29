@@ -502,6 +502,10 @@
           gap: 6px;
         }
       }
+      .preview-label, #caption {display:block;text-align:center;font-size:14px;margin:12px 0;color:#514796}
+      .screen {cursor:zoom-in}
+      .tabs button {padding:8px 7px}
+      #caption {min-height:3em}
     </style>
   </head>
   <body>
@@ -522,9 +526,9 @@
         <div class="wrap intro">
           <div>
             <div class="tag"><i></i>Phiên bản V2 · Windows &amp; Mac</div>
-            <h1>Giao việc rõ ràng.<br /><span>Nắm chắc tiến độ.</span></h1>
+            <h1>Giao việc nhanh.<br /><span>Rõ tiến độ.</span></h1>
             <p>
-              Từ công văn đến báo cáo, cả nhóm cùng theo dõi từng đầu việc trên
+              Giao việc, theo dõi thời hạn và duyệt báo cáo qua
               Wi-Fi hoặc mạng dây nội bộ. Không cần Internet khi làm việc.
             </p>
             <div class="actions">
@@ -534,24 +538,27 @@
             <small>Đọc văn bản tiếng Việt ngay trên máy · Nhắc hạn riêng</small>
           </div>
           <figure id="app">
+            <div class="preview-label">Xem trước bản mới · Bấm ảnh để phóng to</div>
             <a
               class="screen"
-              href="images/overview-v2.png"
+              href="images/overview-preview.png"
               target="_blank"
               rel="noopener"
               ><img
-                src="images/overview-v2.png"
-                alt="Tổng quan tiến độ năm nhiệm vụ trên Giao việc nhanh V2"
-                width="1250"
-                height="830"
+                src="images/overview-preview.png"
+                alt="Tổng quan 15 nhiệm vụ trong không gian mẫu"
+                width="1440"
+                height="940"
             /></a>
-            <figcaption class="tabs">
-              <button aria-pressed="true" data-view="overview">Tổng quan</button
-              ><button aria-pressed="false" data-view="tasks">
-                Giao nhiệm vụ</button
-              ><button aria-pressed="false" data-view="calendar">
-                Văn bản &amp; Nhắc việc
-              </button>
+            <figcaption>
+              <div class="tabs" role="group" aria-label="Chọn màn hình xem trước">
+                <button aria-pressed="true" data-view="overview" data-caption="Xem tiến độ, số việc chờ duyệt và các hạn sắp tới.">Tổng quan</button>
+                <button aria-pressed="false" data-view="today" data-caption="Xem ngay việc đến hạn và quá hạn trong ngày.">Hôm nay</button>
+                <button aria-pressed="false" data-view="tasks" data-caption="Đánh dấu việc gấp, chọn người chủ trì và người phối hợp.">Giao việc</button>
+                <button aria-pressed="false" data-view="calendar" data-caption="Đối chiếu việc của mình và việc đã giao theo ngày.">Lịch</button>
+                <button aria-pressed="false" data-view="welcome" data-caption="Khám phá 15 nhiệm vụ mẫu và đổi vai mà không cần tạo tài khoản.">Dùng thử</button>
+              </div>
+              <small id="caption" aria-live="polite">Xem tiến độ, số việc chờ duyệt và các hạn sắp tới.</small>
             </figcaption>
           </figure>
         </div>
@@ -572,7 +579,7 @@
         </div>
         <h2>Chọn bộ cài cho máy của bạn</h2>
         <p id="cai">
-          Bấm tải, giải nén tệp ZIP rồi làm theo hướng dẫn trên thẻ. Máy chủ và
+          Bộ cài V2 chưa bao gồm các thay đổi trong ảnh xem trước. Giải nén tệp ZIP rồi làm theo hướng dẫn bên dưới. Máy chủ và
           máy trạm dùng chung phiên bản V2.
         </p>
         <div class="grid">
@@ -651,7 +658,7 @@
       <section id="guide" class="block guide">
         <div class="wrap">
           <div class="tag">Hướng dẫn V2</div>
-          <h2>Từ lần mở đầu tiên đến khi duyệt báo cáo</h2>
+          <h2>Bắt đầu với V2</h2>
           <div class="steps" id="dung">
             <article id="quan-ly">
               <h3 id="host">Chọn một máy chủ</h3>
@@ -839,7 +846,8 @@
           for (const tab of document.querySelectorAll("[data-view]"))
             tab.setAttribute("aria-pressed", String(tab === button));
           screenLink.href = image.src =
-            "images/" + button.dataset.view + "-v2.png";
+            "images/" + button.dataset.view + "-preview.png";
+          document.getElementById("caption").textContent = button.dataset.caption;
           image.alt = "Giao việc nhanh V2 · " + button.textContent;
         };
     </script>
