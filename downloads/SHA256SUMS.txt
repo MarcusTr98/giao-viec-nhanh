@@ -1,0 +1,3 @@
+7b865c30c3a1ed59e476ac08b65750a0dc5dba77e436e83070080edf643612b6  GiaoViecNhanh-V2-Mac.zip
+79aa3d4493bfbd4be5057a5af8243bae2067d1aae1af45709d636e259522a7dd  GiaoViecNhanh-V2-Windows.zip
+5826440abffef6c13d66cd58d12eeb06448f36acdf97f530dbc34cbb412982a0  GiaoViecNhanh-V2.zip
