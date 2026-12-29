@@ -1,4 +1,4 @@
-"""Record deltas of public Windows installer counts in Vietnam local time."""
+"""Record deltas of public package counts in Vietnam local time."""
 import json
 import os
 import urllib.request
@@ -18,7 +18,7 @@ def collect():
         for release in releases:
             if not release["draft"]:
                 for asset in release["assets"]:
-                    if asset["name"] == "GiaoViecNhanh-Setup.exe" and asset["state"] == "uploaded":
+                    if asset["name"] in {"GiaoViecNhanh-Setup.exe", "GiaoViecNhanh-V2.zip", "GiaoViecNhanh-V2-Windows.zip", "GiaoViecNhanh-V2-Mac.zip"} and asset["state"] == "uploaded":
                         counts[str(asset["id"])] = asset["download_count"]
         if len(releases) < 100:
             break
